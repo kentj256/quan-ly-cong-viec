@@ -681,11 +681,62 @@
       return [];
     }
 
+    // Thay bằng URL Web App sau khi triển khai Google Apps Script
+    const GSHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxUN8-wNmUsM1QbwiTJoz4RI6vTr_7tXCE9NrJPPm6P87NCrRrTQq5bXvRY5y_NKiFJkQ/exec';
+    let isSyncingCloud = false;
+
     function persistRecords() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(RECORDS));
       } catch (err) {
         showToast('Cảnh báo: Bộ nhớ trình duyệt đang đầy, hãy xuất bản sao lưu.');
+      }
+      pushRecordsToCloud();
+    }
+
+    async function pushRecordsToCloud() {
+      if (!GSHEET_WEBAPP_URL || GSHEET_WEBAPP_URL.includes('AKfycbxUN8-wNmUsM1QbwiTJoz4RI6vTr_7tXCE9NrJPPm6P87NCrRrTQq5bXvRY5y_NKiFJkQ')) return;
+      if (isSyncingCloud) return;
+      isSyncingCloud = true;
+      try {
+        const res = await fetch(GSHEET_WEBAPP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ records: RECORDS })
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          console.warn('Lỗi ghi Google Sheets:', data.error);
+        }
+      } catch (err) {
+        console.warn('Chưa đồng bộ được lên Google Sheets:', err);
+      } finally {
+        isSyncingCloud = false;
+      }
+    }
+
+    async function pullRecordsFromCloud(silent = false) {
+      if (!GSHEET_WEBAPP_URL || GSHEET_WEBAPP_URL.includes('AKfycbxUN8-wNmUsM1QbwiTJoz4RI6vTr_7tXCE9NrJPPm6P87NCrRrTQq5bXvRY5y_NKiFJkQ')) return;
+      try {
+        const res = await fetch(`${GSHEET_WEBAPP_URL}?t=${Date.now()}`, {
+          method: 'GET',
+          cache: 'no-store'
+        });
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.records)) {
+          RECORDS = initRecordChecklists(data.records);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(RECORDS));
+          if (activeTab === 'dashboard') renderDashboard();
+          else if (activeTab === 'backup') renderBackup();
+          else renderDomainView(activeTab);
+          if (!silent) {
+            showToast(`Đã đồng bộ ${RECORDS.length} hồ sơ từ Google Sheets.`);
+          }
+        }
+      } catch (err) {
+        if (!silent) {
+          showToast('Đang dùng dữ liệu cục bộ (chưa kết nối được Google Sheets).');
+        }
       }
     }
 
@@ -1112,6 +1163,7 @@
       document.getElementById('app-shell').classList.remove('hidden');
       renderSidebar();
       navigate('dashboard');
+      pullRecordsFromCloud(true);
       showToast(`Đăng nhập thành công (${user}).`);
     }
 
