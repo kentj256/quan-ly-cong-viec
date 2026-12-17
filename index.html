@@ -771,9 +771,33 @@
       return `${y}-${m}-${d}`;
     }
 
+    function formatDateVN(dateInput) {
+    if (!dateInput) return "-";
+
+    // Nếu là chuỗi YYYY-MM-DD thuần túy, parse theo giờ local để tránh lùi 1 ngày do UTC
+    if (typeof dateInput === "string") {
+      const match = dateInput.trim().match(/^(\d{4})-(\d{2})-(\d{2})(?:[T\s].*)?$/);
+      if (match) {
+        const [, year, month, day] = match;
+        return `${day}/${month}/${year}`;
+      }
+    }
+
+    const d = dateInput instanceof Date ? dateInput : new Date(dateInput);
+    if (Number.isNaN(d.getTime())) return "-";
+
+    const day = String(d.getDate()).padStart(2, "0");
+    const month = String(d.getMonth() + 1).padStart(2, "0");
+    const year = d.getFullYear();
+
+    return `${day}/${month}/${year}`;
+  }
+    
     function formatDateVN(iso) {
       if (!iso) return '';
-      const parts = iso.split('-');
+      if (typeof iso !== 'string') return '';
+      const datePart = iso.split('T')[0].trim(); // cắt bỏ phần giờ nếu có
+      const parts = datePart.split('-');
       if (parts.length !== 3) return iso;
       return `${parts[2]}/${parts[1]}/${parts[0]}`;
     }
