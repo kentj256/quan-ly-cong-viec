@@ -799,12 +799,38 @@
       return `${day}/${month}/${year}`;
     }
     
-    function calcDaysLeft(dueIso) {
-      if (!dueIso) return 999;
-      const today = new Date(getTodayIso() + 'T00:00:00');
-      const due = new Date(dueIso + 'T00:00:00');
-      return Math.round((due - today) / (1000 * 60 * 60 * 24));
+    function parseDateLocal(dateInput) {
+  if (!dateInput) return null;
+
+  if (typeof dateInput === 'string') {
+    const s = dateInput.trim();
+
+    // 1. Dạng YYYY-MM-DD (hoặc có T...)
+    const isoMatch = s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T\s].*)?$/);
+    if (isoMatch) {
+      return new Date(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]));
     }
+
+    // 2. Dạng dd/mm/yyyy
+    const vnMatch = s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+    if (vnMatch) {
+      return new Date(Number(vnMatch[3]), Number(vnMatch[2]) - 1, Number(vnMatch[1]));
+    }
+  }
+
+  // 3. Dạng "Sat Dec 19 2026 00:00:00 GMT+0700..." hoặc Date object
+  const d = dateInput instanceof Date ? dateInput : new Date(dateInput);
+  if (Number.isNaN(d.getTime())) return null;
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+}
+
+function calcDaysLeft(dueInput) {
+  const due = parseDateLocal(dueInput);
+  if (!due) return 999;
+  const today = parseDateLocal(getTodayIso()) || new Date();
+  today.setHours(0, 0, 0, 0);
+  return Math.round((due - today) / (1000 * 60 * 60 * 24));
+}
 
     function classifyRecord(r) {
       if (r.status === 'done') return 'done';
