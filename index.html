@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hệ thống Quản lý Công việc & Trích xuất Báo cáo PDF - VKSND KV5 Hải Phòng</title>
+  <link id="app-favicon" rel="icon" type="image/svg+xml" href="" />
+  <link id="app-apple-touch-icon" rel="apple-touch-icon" href="" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,28 +60,28 @@
     @media (max-width: 640px) {
       .compact-mobile-table th,
       .compact-mobile-table td {
-        padding-left: 0.3rem !important;
-        padding-right: 0.3rem !important;
+        padding-left: 0.25rem !important;
+        padding-right: 0.25rem !important;
       }
     }
     body.iphone-mode .compact-mobile-table th,
     body.iphone-mode .compact-mobile-table td {
-      padding-left: 0.25rem !important;
-      padding-right: 0.25rem !important;
+      padding-left: 0.2rem !important;
+      padding-right: 0.2rem !important;
       font-size: 11px !important;
     }
     body.iphone-mode .compact-mobile-table .col-stt {
-      width: 26px !important;
-      min-width: 26px !important;
+      width: 24px !important;
+      min-width: 24px !important;
       text-align: center;
     }
     body.iphone-mode .compact-mobile-table .col-code {
-      width: 64px !important;
-      min-width: 64px !important;
+      width: 58px !important;
+      min-width: 58px !important;
       font-size: 10.5px !important;
     }
     body.iphone-mode .compact-mobile-table .col-title {
-      min-width: 155px !important;
+      min-width: 170px !important;
     }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
@@ -173,7 +175,7 @@
   <!-- Khung bọc ứng dụng -->
   <div id="device-shell">
     <div id="iphone-chrome-top" class="hidden bg-[#F8FAFC] px-6 pt-2 pb-2 flex items-center justify-between text-[11px] font-bold text-[#172554] shrink-0">
-      <span>11:20</span>
+      <span>11:44</span>
       <div class="iphone-island"></div>
       <div class="flex items-center gap-1.5">
         <span>5G</span>
@@ -186,10 +188,8 @@
       <div id="login-screen" class="min-h-screen flex items-center justify-center p-4">
         <div class="glass-card w-full max-w-md rounded-3xl p-7 sm:p-9">
           <div class="flex flex-col items-center text-center mb-7">
-            <div class="w-14 h-14 rounded-2xl bg-[#2563EB] text-white flex items-center justify-center shadow-lg shadow-[#2563EB]/25 mb-4">
-              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0012 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 01-2.031.352 5.988 5.988 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.971zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 01-2.031.352 5.989 5.989 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.971z"/>
-              </svg>
+            <div class="w-16 h-16 rounded-2xl bg-[#2563EB] flex items-center justify-center shadow-lg shadow-[#2563EB]/25 mb-4 overflow-hidden border border-[#60A5FA]/40">
+              <img id="login-brand-icon" alt="Biểu tượng hệ thống" class="w-full h-full object-cover" />
             </div>
             <span class="px-3 py-1 rounded-full bg-[#DBEAFE] text-[#2563EB] text-xs font-semibold tracking-wide mb-2">
               VKSND KHU VỰC 5 - HẢI PHÒNG
@@ -259,8 +259,8 @@
         <aside id="sidebar" class="glass-sidebar fixed lg:static inset-y-0 left-0 z-40 w-72 shrink-0 flex flex-col justify-between transition-transform duration-200 -translate-x-full lg:translate-x-0">
           <div class="p-4 overflow-y-auto space-y-1">
             <div class="flex items-center gap-3 px-2 py-2.5 mb-3 border-b border-[#DBEAFE]">
-              <div class="w-10 h-10 rounded-xl bg-[#2563EB] text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0">
-                KV5
+              <div class="w-10 h-10 rounded-xl bg-[#2563EB] flex items-center justify-center shadow-sm shrink-0 overflow-hidden border border-[#60A5FA]/40">
+                <img id="sidebar-brand-icon" alt="KV5" class="w-full h-full object-cover" />
               </div>
               <div class="min-w-0">
                 <p class="text-sm font-bold text-[#172554] truncate">VKSND Khu vực 5</p>
@@ -433,7 +433,7 @@
                 <div>
                   <p class="font-bold text-[11px]">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</p>
                   <p class="font-semibold text-[11px] underline">Độc lập - Tự do - Hạnh phúc</p>
-                  <p class="italic text-[11px] mt-1">Hải Phòng, ngày <span class="bg-[#DBEAFE] px-1 rounded font-semibold">15/12/2026</span></p>
+                  <p class="italic text-[11px] mt-1">Hải Phòng, ngày <span class="bg-[#DBEAFE] px-1 rounded font-semibold">17/12/2026</span></p>
                 </div>
               </div>
               <div class="text-center py-2">
@@ -541,6 +541,122 @@
     const STORAGE_KEY = 'VKSND_KV5_RECORDS_V1';
     const BACKUP_META_KEY = 'VKSND_KV5_LAST_BACKUP_V1';
 
+    /**
+     * Tạo SVG 3D khối nổi bóng mịn hình khiên trắng + đồng hồ nổi bật trên nền xanh cobalt (#2563EB)
+     * với ánh sáng chếch rõ nét và bóng đổ sâu (không chứa chữ), dùng đồng bộ cho favicon,
+     * apple-touch-icon, màn hình đăng nhập và đầu thanh menu bên trái.
+     */
+    function buildEmbossedShieldClockSvg() {
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+          <defs>
+            <linearGradient id="cobaltBg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#3B82F6" />
+              <stop offset="55%" stop-color="#2563EB" />
+              <stop offset="100%" stop-color="#1D4ED8" />
+            </linearGradient>
+            <radialGradient id="rakingLight" cx="18%" cy="14%" r="82%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32" />
+              <stop offset="52%" stop-color="#93C5FD" stop-opacity="0.06" />
+              <stop offset="100%" stop-color="#0F172A" stop-opacity="0.28" />
+            </radialGradient>
+            <linearGradient id="glossyWhite" x1="12%" y1="6%" x2="90%" y2="94%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="45%" stop-color="#F8FAFC" />
+              <stop offset="80%" stop-color="#E2E8F0" />
+              <stop offset="100%" stop-color="#CBD5E1" />
+            </linearGradient>
+            <linearGradient id="bevelHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98" />
+              <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.3" />
+            </linearGradient>
+            <filter id="deepCastShadow" x="-30%" y="-30%" width="165%" height="170%">
+              <feDropShadow dx="12" dy="20" stdDeviation="15" flood-color="#0F172A" flood-opacity="0.48" />
+              <feDropShadow dx="4" dy="7" stdDeviation="4" flood-color="#172554" flood-opacity="0.32" />
+            </filter>
+            <filter id="innerClockShadow" x="-30%" y="-30%" width="165%" height="165%">
+              <feDropShadow dx="8" dy="14" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.42" />
+            </filter>
+          </defs>
+
+          <rect width="512" height="512" fill="url(#cobaltBg)" />
+          <rect width="512" height="512" fill="url(#rakingLight)" />
+
+          <g filter="url(#deepCastShadow)">
+            <path d="M256 66
+                     C314 106, 376 124, 424 132
+                     C424 268, 372 384, 256 448
+                     C140 384, 88 268, 88 132
+                     C136 124, 198 106, 256 66 Z"
+                  fill="none" stroke="url(#glossyWhite)" stroke-width="34" stroke-linejoin="round" />
+            <path d="M256 86
+                     C306 121, 360 137, 402 144
+                     C402 262, 357 364, 256 422
+                     C155 364, 110 262, 110 144
+                     C152 137, 206 121, 256 86 Z"
+                  fill="none" stroke="url(#bevelHighlight)" stroke-width="5" stroke-linejoin="round" opacity="0.88" />
+          </g>
+
+          <g filter="url(#innerClockShadow)">
+            <circle cx="256" cy="264" r="108" fill="none" stroke="url(#glossyWhite)" stroke-width="22" />
+            <circle cx="256" cy="264" r="117" fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity="0.78" />
+
+            <g fill="url(#glossyWhite)">
+              <rect x="250" y="166" width="12" height="22" rx="6" />
+              <rect x="250" y="340" width="12" height="22" rx="6" />
+              <rect x="158" y="258" width="22" height="12" rx="6" />
+              <rect x="332" y="258" width="22" height="12" rx="6" />
+
+              <rect x="298" y="179" width="10" height="18" rx="5" transform="rotate(30 303 188)" />
+              <rect x="328" y="211" width="10" height="18" rx="5" transform="rotate(60 333 220)" />
+              <rect x="328" y="299" width="10" height="18" rx="5" transform="rotate(120 333 308)" />
+              <rect x="298" y="331" width="10" height="18" rx="5" transform="rotate(150 303 340)" />
+
+              <rect x="204" y="331" width="10" height="18" rx="5" transform="rotate(30 209 340)" />
+              <rect x="174" y="299" width="10" height="18" rx="5" transform="rotate(60 179 308)" />
+              <rect x="174" y="211" width="10" height="18" rx="5" transform="rotate(120 179 220)" />
+              <rect x="204" y="179" width="10" height="18" rx="5" transform="rotate(150 209 188)" />
+            </g>
+
+            <line x1="256" y1="264" x2="212" y2="236" stroke="url(#glossyWhite)" stroke-width="14" stroke-linecap="round" />
+            <line x1="256" y1="264" x2="318" y2="214" stroke="url(#glossyWhite)" stroke-width="12" stroke-linecap="round" />
+            <circle cx="256" cy="264" r="15" fill="url(#glossyWhite)" />
+          </g>
+        </svg>
+      `.trim();
+    }
+
+    function applyAppBrandIcon() {
+      const svgMarkup = buildEmbossedShieldClockSvg();
+      const svgDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgMarkup);
+
+      const faviconEl = document.getElementById('app-favicon');
+      const appleIconEl = document.getElementById('app-apple-touch-icon');
+      const loginIconEl = document.getElementById('login-brand-icon');
+      const sidebarIconEl = document.getElementById('sidebar-brand-icon');
+
+      if (faviconEl) faviconEl.href = svgDataUrl;
+      if (appleIconEl) appleIconEl.href = svgDataUrl;
+      if (loginIconEl) loginIconEl.src = svgDataUrl;
+      if (sidebarIconEl) sidebarIconEl.src = svgDataUrl;
+
+      try {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 512;
+          canvas.height = 512;
+          const ctx = canvas.getContext('2d');
+          if (ctx) {
+            ctx.drawImage(img, 0, 0, 512, 512);
+            const pngUrl = canvas.toDataURL('image/png');
+            if (appleIconEl) appleIconEl.href = pngUrl;
+          }
+        };
+        img.src = svgDataUrl;
+      } catch (err) {}
+    }
+
     const MENU_ITEMS = [
       { id: 'dashboard', label: 'Báo cáo - Cảnh báo', subtitle: 'Trung tâm tổng hợp cảnh báo thời hạn & xuất báo cáo theo mẫu', icon: 'chart' },
       { divider: 'LĨNH VỰC NGHIỆP VỤ' },
@@ -563,7 +679,7 @@
         '02. BC thu ly Tin báo',
         '03. Yêu cầu xác minh',
         '04. Báo cáo gia hạn',
-        '05. QĐ gia hạn thời hạn giải quyết nguồn tin về tội phạm',
+        '05-QĐ gia hạn thời hạn giải quyết nguồn tin về tội phạm',
         '06. Báo cáo giải quyết tin báo',
         '07. Nhật ký tin báo',
         '08. QĐ kết thúc hồ sơ tin báo'
@@ -728,7 +844,7 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) {
+          if (Array.isArray(parsed)) {
             return initRecordChecklists(parsed);
           }
         }
@@ -1483,31 +1599,29 @@
             <table class="compact-mobile-table w-full text-xs sm:text-sm text-left">
               <thead class="bg-[#F8FAFC] text-[10px] sm:text-[11px] uppercase text-[#172554]/60 border-b border-[#DBEAFE]">
                 <tr>
-                  <th class="px-2 sm:px-4 py-3 font-semibold w-16 sm:w-28">Lĩnh vực</th>
-                  <th class="px-1.5 sm:px-3 py-3 font-semibold w-20 sm:w-28">Số / Ký hiệu</th>
-                  <th class="px-2.5 sm:px-4 py-3 font-semibold min-w-[180px] sm:min-w-[260px]">Nội dung vụ việc</th>
+                  <th class="col-stt px-1 sm:px-3 py-3 font-semibold w-7 sm:w-10 text-center">STT</th>
+                  <th class="col-code px-1 sm:px-2.5 py-3 font-semibold w-14 sm:w-24">Số/KH</th>
+                  <th class="col-title px-2 sm:px-4 py-3 font-semibold min-w-[175px] sm:min-w-[270px]">Nội dung vụ việc</th>
+                  <th class="hidden sm:table-cell px-3 py-3 font-semibold">Lĩnh vực</th>
                   <th class="hidden md:table-cell px-4 py-3 font-semibold">Ngày nhận</th>
                   <th class="hidden sm:table-cell px-4 py-3 font-semibold">Hạn chót</th>
-                  <th class="px-2 sm:px-4 py-3 font-semibold">Trạng thái</th>
+                  <th class="px-1.5 sm:px-4 py-3 font-semibold">Trạng thái</th>
                   <th class="hidden sm:table-cell px-4 py-3 font-semibold text-right">Hồ sơ</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-[#DBEAFE]/70 bg-white/50">
                 ${filteredList.length === 0 ? `
-                  <tr><td colspan="7" class="px-5 py-8 text-center text-sm text-[#172554]/55">Không có hồ sơ/vụ việc nào thuộc nhóm cảnh báo này.</td></tr>
-                ` : filteredList.map((r) => `
+                  <tr><td colspan="8" class="px-5 py-8 text-center text-sm text-[#172554]/55">Không có hồ sơ/vụ việc nào thuộc nhóm cảnh báo này.</td></tr>
+                ` : filteredList.map((r, idx) => `
                   <tr class="hover:bg-[#DBEAFE]/30 transition align-top sm:align-middle">
-                    <td class="px-2 sm:px-4 py-3 w-16 sm:w-28">
-                      <button onclick="navigate('${r.domain}')" class="text-[11px] sm:text-xs font-semibold text-[#2563EB] hover:underline leading-tight block text-left cursor-pointer">
-                        ${r.domainLabel}
-                      </button>
-                    </td>
-                    <td class="px-1.5 sm:px-3 py-3 w-20 sm:w-28 font-semibold text-[#172554] text-[11px] sm:text-xs leading-tight break-words">
+                    <td class="col-stt px-1 sm:px-3 py-3 text-[#172554]/60 text-center">${idx + 1}</td>
+                    <td class="col-code px-1 sm:px-2.5 py-3 w-14 sm:w-24 font-semibold text-[#172554] text-[10.5px] sm:text-xs leading-tight break-words">
                       ${r.code}
                     </td>
-                    <td class="px-2.5 sm:px-4 py-3 font-medium text-[#172554] col-title min-w-[180px] sm:min-w-[260px] leading-snug">
+                    <td class="col-title px-2 sm:px-4 py-3 font-medium text-[#172554] min-w-[175px] sm:min-w-[270px] leading-snug">
                       <button onclick="openChecklistModal(${r.id})" class="text-left hover:text-[#2563EB] transition font-medium cursor-pointer">${r.title}</button>
                       <div class="mt-1 flex flex-wrap items-center gap-1.5 text-[10px]">
+                        <button onclick="navigate('${r.domain}')" class="sm:hidden text-[10px] font-semibold text-[#2563EB] hover:underline cursor-pointer">${r.domainLabel}</button>
                         ${(() => {
                           const p = getChecklistProgress(r);
                           return `${p.stageLabel ? `<span class="px-1.5 py-0.5 rounded font-semibold ${p.stageBadgeClass}">${p.stageLabel}</span>` : ''}
@@ -1516,9 +1630,14 @@
                         <span class="sm:hidden text-[#172554]/60">Hạn: <strong>${formatDateVN(r.due)}</strong></span>
                       </div>
                     </td>
+                    <td class="hidden sm:table-cell px-3 py-3 whitespace-nowrap">
+                      <button onclick="navigate('${r.domain}')" class="text-xs font-semibold text-[#2563EB] hover:underline cursor-pointer">
+                        ${r.domainLabel}
+                      </button>
+                    </td>
                     <td class="hidden md:table-cell px-4 py-3.5 whitespace-nowrap text-xs text-[#172554]/75">${formatDateVN(r.received)}</td>
                     <td class="hidden sm:table-cell px-4 py-3.5 whitespace-nowrap text-xs font-semibold text-[#172554]">${formatDateVN(r.due)}</td>
-                    <td class="px-2 sm:px-4 py-3 whitespace-nowrap">${statusBadge(r)}</td>
+                    <td class="px-1.5 sm:px-4 py-3 whitespace-nowrap">${statusBadge(r)}</td>
                     <td class="hidden sm:table-cell px-4 py-3.5 text-right whitespace-nowrap space-x-2">
                       <button onclick="openChecklistModal(${r.id})" class="px-2.5 py-1 rounded-lg bg-[#DBEAFE] text-[#2563EB] text-xs font-semibold hover:bg-[#60A5FA]/30 cursor-pointer">Checklist</button>
                       <button onclick="toggleRecordDone(${r.id})" class="text-xs font-semibold text-[#172554]/75 hover:text-[#2563EB] cursor-pointer">${r.status === 'done' ? 'Mở lại' : 'Hoàn tất'}</button>
@@ -1582,9 +1701,9 @@
             <table class="compact-mobile-table w-full text-xs sm:text-sm text-left">
               <thead class="bg-[#F8FAFC] text-[10px] sm:text-[11px] uppercase text-[#172554]/60 border-b border-[#DBEAFE]">
                 <tr>
-                  <th class="col-stt px-1.5 sm:px-3 py-3 font-semibold w-8 sm:w-10 text-center">STT</th>
-                  <th class="col-code px-1.5 sm:px-3 py-3 font-semibold w-16 sm:w-28">Số/KH</th>
-                  <th class="col-title px-2 sm:px-4 py-3 font-semibold min-w-[155px] sm:min-w-[260px]">Nội dung vụ việc</th>
+                  <th class="col-stt px-1 sm:px-3 py-3 font-semibold w-7 sm:w-10 text-center">STT</th>
+                  <th class="col-code px-1 sm:px-2.5 py-3 font-semibold w-14 sm:w-24">Số/KH</th>
+                  <th class="col-title px-2 sm:px-4 py-3 font-semibold min-w-[175px] sm:min-w-[270px]">Nội dung vụ việc</th>
                   <th class="hidden md:table-cell px-4 py-3.5 font-semibold">Ngày nhận</th>
                   <th class="hidden sm:table-cell px-4 py-3.5 font-semibold">Thời hạn</th>
                   <th class="px-1.5 sm:px-4 py-3 font-semibold">Trạng thái</th>
@@ -1597,9 +1716,9 @@
                   <tr><td colspan="8" class="px-5 py-10 text-center text-sm text-[#172554]/55">Chưa có hồ sơ phù hợp bộ lọc.</td></tr>
                 ` : list.map((r, i) => `
                   <tr class="hover:bg-[#DBEAFE]/25 transition align-top sm:align-middle">
-                    <td class="col-stt px-1.5 sm:px-3 py-3 text-[#172554]/60 text-center">${i + 1}</td>
-                    <td class="col-code px-1.5 sm:px-3 py-3 w-16 sm:w-28 font-semibold text-[#2563EB] text-[10.5px] sm:text-xs leading-tight break-words">${r.code}</td>
-                    <td class="col-title px-2 sm:px-4 py-3 font-medium text-[#172554] min-w-[155px] sm:min-w-[260px] leading-snug">
+                    <td class="col-stt px-1 sm:px-3 py-3 text-[#172554]/60 text-center">${i + 1}</td>
+                    <td class="col-code px-1 sm:px-2.5 py-3 w-14 sm:w-24 font-semibold text-[#2563EB] text-[10.5px] sm:text-xs leading-tight break-words">${r.code}</td>
+                    <td class="col-title px-2 sm:px-4 py-3 font-medium text-[#172554] min-w-[175px] sm:min-w-[270px] leading-snug">
                       <button onclick="openChecklistModal(${r.id})" class="text-left hover:text-[#2563EB] transition font-medium cursor-pointer">${r.title}</button>
                       <div class="mt-1 flex flex-wrap items-center gap-1.5 text-[10px]">
                         ${(() => {
@@ -1701,6 +1820,15 @@
       persistRecords();
       renderDomainView(activeTab);
       showToast('Đã xóa hồ sơ khỏi danh sách.');
+    }
+
+    function clearAllRecordsData() {
+      RECORDS = [];
+      pdfObjectUrls.forEach(url => URL.revokeObjectURL(url));
+      pdfObjectUrls.clear();
+      persistRecords();
+      renderBackup();
+      showToast('Đã xóa toàn bộ dữ liệu hồ sơ trên trình duyệt.');
     }
 
     function getLastBackupLabel() {
@@ -1818,6 +1946,10 @@
                 <span class="text-[#172554]/65">Lần sao lưu gần nhất:</span>
                 <span class="font-semibold text-[#172554] text-right">${getLastBackupLabel()}</span>
               </div>
+              <div class="mt-3 p-3.5 rounded-2xl bg-[#DBEAFE]/35 border border-[#DBEAFE] flex items-center justify-between text-xs">
+                <span class="text-[#172554]/75">Số hồ sơ đang lưu:</span>
+                <span class="font-bold text-[#2563EB]">${RECORDS.length} hồ sơ</span>
+              </div>
             </div>
             <div class="space-y-3">
               <button onclick="exportBackupJson()"
@@ -1827,6 +1959,10 @@
               <button onclick="exportAllCsv()"
                 class="w-full py-3 rounded-xl bg-[#DBEAFE]/60 hover:bg-[#DBEAFE] text-[#2563EB] text-sm font-semibold border border-[#60A5FA]/40 transition cursor-pointer">
                 Xuất toàn bộ ra CSV / Excel
+              </button>
+              <button onclick="clearAllRecordsData()"
+                class="w-full py-2.5 rounded-xl bg-white hover:bg-[#FEE2E2] text-[#DC2626] text-xs font-semibold border border-[#DC2626]/30 transition cursor-pointer">
+                Xóa toàn bộ dữ liệu hiện tại
               </button>
             </div>
           </div>
@@ -2056,6 +2192,7 @@
     if (todayBadge) {
       todayBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-[#2563EB]"></span> Hôm nay: ${formatDateVN(getTodayIso())}`;
     }
+    applyAppBrandIcon();
   </script>
 </body>
 </html>
