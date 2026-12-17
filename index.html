@@ -769,17 +769,17 @@
       const m = String(base.getMonth() + 1).padStart(2, '0');
       const d = String(base.getDate()).padStart(2, '0');
       return `${y}-${m}-${d}`;
-    }
+      }
 
     function formatDateVN(dateInput) {
-      if (!dateInput) return "-";
+      if (!dateInput) return "";
 
-      // Nếu đã là chuỗi dd/mm/yyyy thì giữ nguyên
+  // Nếu đã là dd/mm/yyyy thì giữ nguyên
       if (typeof dateInput === "string" && /^\d{2}\/\d{2}\/\d{4}$/.test(dateInput.trim())) {
       return dateInput.trim();
-    }
+      }
 
-    // Nếu là chuỗi YYYY-MM-DD thuần túy thì tách trực tiếp để tránh lệch múi giờ
+  // Nếu là YYYY-MM-DD hoặc YYYY-MM-DDTHH:mm... thì tách trực tiếp để tránh lệch múi giờ
       if (typeof dateInput === "string") {
       const isoMatch = dateInput.trim().match(/^(\d{4})-(\d{2})-(\d{2})(?:[T\s].*)?$/);
       if (isoMatch) {
@@ -788,15 +788,15 @@
       }
     }
 
-      // Xử lý chuỗi kiểu "Mon Sep 21 2026 00:00:00 GMT+0700 (Giờ Đông Dương)" hoặc Date object
-      const d = dateInput instanceof Date ? dateInput : new Date(dateInput);
-      if (Number.isNaN(d.getTime())) return String(dateInput);
+  // Xử lý chuỗi kiểu "Mon Sep 21 2026 00:00:00 GMT+0700 (Giờ Đông Dương)" hoặc Date object
+    const d = dateInput instanceof Date ? dateInput : new Date(dateInput);
+    if (Number.isNaN(d.getTime())) return String(dateInput);
 
-      const day = String(d.getDate()).padStart(2, "0");
-      const month = String(d.getMonth() + 1).padStart(2, "0");
-      const year = d.getFullYear();
+    const day = String(d.getDate()).padStart(2, "0");
+    const month = String(d.getMonth() + 1).padStart(2, "0");
+    const year = d.getFullYear();
 
-      return `${day}/${month}/${year}`;
+    return `${day}/${month}/${year}`;
     }
     
     function formatDateVN(iso) {
