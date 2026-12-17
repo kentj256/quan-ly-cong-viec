@@ -4,14 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hệ thống Quản lý Công việc & Trích xuất Báo cáo PDF - VKSND KV5 Hải Phòng</title>
+  <!-- Biểu tượng ứng dụng (Favicon & Apple Touch Icon) sẽ được gán tự động từ SVG khối nổi khiên & đồng hồ -->
   <link id="app-favicon" rel="icon" type="image/svg+xml" href="" />
   <link id="app-apple-touch-icon" rel="apple-touch-icon" href="" />
+
+  <!-- Tailwind CSS CDN & Font Inter -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <style>
-    * { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    /* Thiết lập phông chữ và bảng màu Apple Liquid Glass (#172554 · #2563EB · #60A5FA · #DBEAFE · #F8FAFC) */
+    * {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
     body {
       background-color: #F8FAFC;
       color: #172554;
@@ -21,305 +29,255 @@
         radial-gradient(at 100% 100%, rgba(219, 234, 254, 0.65) 0px, transparent 50%);
       background-attachment: fixed;
     }
+
     .glass-card {
-      background: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.82);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(96, 165, 250, 0.28);
       box-shadow: 0 8px 32px rgba(23, 37, 84, 0.05);
     }
+
     .glass-sidebar {
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-right: 1px solid rgba(96, 165, 250, 0.25);
     }
-    .nav-item { transition: all 0.18s ease; }
-    .nav-item:hover { background: rgba(219, 234, 254, 0.55); color: #172554; }
+
+    .nav-item {
+      transition: all 0.18s ease;
+    }
+
+    .nav-item:hover {
+      background: rgba(219, 234, 254, 0.55);
+      color: #172554;
+    }
+
     .nav-item.active {
       background: #DBEAFE;
       color: #2563EB;
       font-weight: 600;
       box-shadow: inset 3px 0 0 #2563EB;
     }
-    .toast-enter { animation: slideUp 0.25s ease-out; }
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
+
+    .toast-enter {
+      animation: slideUp 0.25s ease-out;
     }
-    .alert-stat-btn { transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease; }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .alert-stat-btn {
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
     .alert-stat-btn:hover {
       transform: translateY(-2px);
       box-shadow: 0 10px 24px rgba(23, 37, 84, 0.08);
       border-color: #2563EB;
     }
+
     .alert-stat-btn.selected-stat {
       border-color: #2563EB;
       background: rgba(219, 234, 254, 0.55);
     }
+
+    /* Tối ưu độ rộng cột bảng trên điện thoại màn hình nhỏ / lớn (như iPhone 17 Pro Max) */
     @media (max-width: 640px) {
       .compact-mobile-table th,
       .compact-mobile-table td {
-        padding-left: 0.25rem !important;
-        padding-right: 0.25rem !important;
+        padding-left: 0.22rem !important;
+        padding-right: 0.22rem !important;
+        font-size: 11px !important;
+      }
+
+      .compact-mobile-table .col-stt {
+        width: 24px !important;
+        min-width: 24px !important;
+        text-align: center;
+      }
+
+      .compact-mobile-table .col-domain-code {
+        width: 86px !important;
+        min-width: 86px !important;
+        max-width: 96px !important;
+        font-size: 10px !important;
+      }
+
+      .compact-mobile-table .col-title {
+        min-width: 175px !important;
       }
     }
-    body.iphone-mode .compact-mobile-table th,
-    body.iphone-mode .compact-mobile-table td {
-      padding-left: 0.2rem !important;
-      padding-right: 0.2rem !important;
-      font-size: 11px !important;
-    }
-    body.iphone-mode .compact-mobile-table .col-stt {
-      width: 24px !important;
-      min-width: 24px !important;
-      text-align: center;
-    }
-    body.iphone-mode .compact-mobile-table .col-code {
-      width: 58px !important;
-      min-width: 58px !important;
-      font-size: 10.5px !important;
-    }
-    body.iphone-mode .compact-mobile-table .col-title {
-      min-width: 170px !important;
-    }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(96, 165, 250, 0.45); border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #2563EB; }
 
-    body.iphone-mode {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      padding: 16px 12px 76px;
-      background: #e2e8f0;
-      background-image:
-        radial-gradient(at 20% 20%, rgba(219, 234, 254, 0.9) 0px, transparent 55%),
-        radial-gradient(at 80% 80%, rgba(96, 165, 250, 0.25) 0px, transparent 55%);
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
     }
-    .iphone-frame {
-      width: 440px;
-      max-width: 100%;
-      height: 860px;
-      border-radius: 52px;
-      border: 11px solid #0f172a;
-      box-shadow: 0 28px 65px rgba(15, 23, 42, 0.28), 0 0 0 1px rgba(255,255,255,0.2) inset;
-      background: #F8FAFC;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
     }
-    .iphone-island {
-      width: 122px;
-      height: 32px;
-      background: #0f172a;
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(96, 165, 250, 0.45);
       border-radius: 9999px;
-      flex-shrink: 0;
     }
-    .iphone-scroll {
-      flex: 1;
-      overflow-y: auto;
-      overflow-x: hidden;
-      -webkit-overflow-scrolling: touch;
-      position: relative;
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2563EB;
     }
-    .iphone-home-bar {
-      width: 138px;
-      height: 5px;
-      background: rgba(23, 37, 84, 0.35);
-      border-radius: 9999px;
-      margin: 8px auto 8px;
-    }
-    body.iphone-mode #app-shell {
-      min-height: 100%;
-      display: flex;
-      flex-direction: column;
-    }
-    body.iphone-mode #sidebar {
-      position: absolute !important;
-      height: 100% !important;
-      max-width: 82%;
-      transform: translateX(-100%);
-    }
-    body.iphone-mode #sidebar.mobile-open { transform: translateX(0); }
-    body.iphone-mode #sidebar-overlay { position: absolute !important; }
-    body.iphone-mode #login-screen { min-height: 100%; padding: 20px 16px; }
-    body.iphone-mode header { padding: 12px 14px !important; }
-    body.iphone-mode header button.lg\:hidden { display: inline-flex !important; }
-    body.iphone-mode #content-area { padding: 14px !important; }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-[#DBEAFE] selection:text-[#172554]">
 
-  <!-- Input ẩn chọn file PDF và file khôi phục -->
+  <!-- Input file ẩn phục vụ chọn PDF và khôi phục dữ liệu -->
   <input id="pdf-file-input" type="file" accept="application/pdf,.pdf" class="hidden" onchange="handlePdfFileSelected(event)" />
-  <input id="restore-file-input" type="file" accept=".json,.xlsx,.csv" class="hidden" onchange="handleRestoreFileSelected(event)" />
+  <input id="restore-file-input" type="file" accept=".json,.csv" class="hidden" onchange="handleRestoreFileSelected(event)" />
 
-  <!-- Thanh chuyển đổi nhanh Máy tính / iPhone 17 Pro Max -->
-  <div id="device-switcher-bar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[70] flex items-center gap-1 p-1.5 rounded-full bg-[#172554]/92 backdrop-blur-md shadow-xl border border-[#60A5FA]/35 text-xs font-semibold">
-    <button id="btn-mode-desktop" onclick="setDeviceMode('desktop')"
-      class="px-3.5 py-1.5 rounded-full bg-[#2563EB] text-white transition flex items-center gap-1.5 cursor-pointer">
-      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25"/></svg>
-      Máy tính
-    </button>
-    <button id="btn-mode-iphone" onclick="setDeviceMode('iphone')"
-      class="px-3.5 py-1.5 rounded-full text-white/80 hover:text-white transition flex items-center gap-1.5 cursor-pointer">
-      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3"/></svg>
-      iPhone 17 Pro Max
-    </button>
-  </div>
-
-  <!-- Khung bọc ứng dụng -->
-  <div id="device-shell">
-    <div id="iphone-chrome-top" class="hidden bg-[#F8FAFC] px-6 pt-2 pb-2 flex items-center justify-between text-[11px] font-bold text-[#172554] shrink-0">
-      <span>11:44</span>
-      <div class="iphone-island"></div>
-      <div class="flex items-center gap-1.5">
-        <span>5G</span>
-        <span class="inline-block w-5 h-2.5 rounded-[3px] border border-[#172554] relative"><span class="absolute inset-0.5 right-1 bg-[#172554] rounded-[1px]"></span></span>
+  <!-- ==================== MÀN HÌNH ĐĂNG NHẬP ==================== -->
+  <div id="login-screen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="glass-card w-full max-w-md rounded-3xl p-7 sm:p-9">
+      <div class="flex flex-col items-center text-center mb-7">
+        <div class="w-16 h-16 rounded-2xl bg-[#2563EB] flex items-center justify-center shadow-lg shadow-[#2563EB]/25 mb-4 overflow-hidden border border-[#60A5FA]/40">
+          <img id="login-brand-icon" alt="Biểu tượng hệ thống" class="w-full h-full object-cover" />
+        </div>
+        <span class="px-3 py-1 rounded-full bg-[#DBEAFE] text-[#2563EB] text-xs font-semibold tracking-wide mb-2">
+          VKSND KHU VỰC 5 - HẢI PHÒNG
+        </span>
+        <h1 class="text-xl sm:text-2xl font-bold text-[#172554] tracking-tight">
+          Quản lý Công việc &amp; Báo cáo PDF
+        </h1>
+        <p class="text-xs sm:text-sm text-[#172554]/65 mt-1">
+          Dữ liệu sạch sẵn sàng nhập hồ sơ · Lưu trữ cục bộ
+        </p>
       </div>
-    </div>
 
-    <div id="device-viewport">
-      <!-- ==================== MÀN HÌNH ĐĂNG NHẬP ==================== -->
-      <div id="login-screen" class="min-h-screen flex items-center justify-center p-4">
-        <div class="glass-card w-full max-w-md rounded-3xl p-7 sm:p-9">
-          <div class="flex flex-col items-center text-center mb-7">
-            <div class="w-16 h-16 rounded-2xl bg-[#2563EB] flex items-center justify-center shadow-lg shadow-[#2563EB]/25 mb-4 overflow-hidden border border-[#60A5FA]/40">
-              <img id="login-brand-icon" alt="Biểu tượng hệ thống" class="w-full h-full object-cover" />
-            </div>
-            <span class="px-3 py-1 rounded-full bg-[#DBEAFE] text-[#2563EB] text-xs font-semibold tracking-wide mb-2">
-              VKSND KHU VỰC 5 - HẢI PHÒNG
-            </span>
-            <h1 class="text-xl sm:text-2xl font-bold text-[#172554] tracking-tight">
-              Quản lý Công việc &amp; Báo cáo PDF
-            </h1>
-            <p class="text-xs sm:text-sm text-[#172554]/65 mt-1">
-              Phiên bản chính thức · Lưu trữ cục bộ &amp; Xuất báo cáo
-            </p>
-          </div>
+      <form onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-[#172554] mb-1.5">Tên đăng nhập</label>
+          <input id="login-username" type="text" value="bui.viet.dung" required
+            class="w-full px-4 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#DBEAFE] text-sm text-[#172554] focus:outline-none focus:border-[#2563EB] transition"
+            placeholder="Nhập tên đăng nhập" />
+        </div>
 
-          <form onsubmit="handleLogin(event)" class="space-y-4">
-            <div>
-              <label class="block text-xs font-semibold text-[#172554] mb-1.5">Tên đăng nhập</label>
-              <input id="login-username" type="text" value="bui.viet.dung" required
-                class="w-full px-4 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#DBEAFE] text-sm text-[#172554] focus:outline-none focus:border-[#2563EB] transition"
-                placeholder="Nhập tên đăng nhập" />
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-[#172554] mb-1.5">Mật khẩu</label>
-              <div class="relative">
-                <input id="login-password" type="password" value="vkskv5@2026" required
-                  class="w-full pl-4 pr-11 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#DBEAFE] text-sm text-[#172554] focus:outline-none focus:border-[#2563EB] transition"
-                  placeholder="Nhập mật khẩu" />
-                <button type="button" onclick="togglePasswordVisibility()" aria-label="Hiển thị hoặc ẩn mật khẩu"
-                  class="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-lg text-[#172554]/60 hover:text-[#2563EB] hover:bg-[#DBEAFE]/50 transition cursor-pointer">
-                  <svg id="eye-icon-show" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/>
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                  </svg>
-                  <svg id="eye-icon-hide" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88"/>
-                  </svg>
-                </button>
-              </div>
-            </div>
-
-            <div class="flex items-center justify-between text-xs text-[#172554]/75 pt-0.5">
-              <label class="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" checked class="rounded border-[#60A5FA] text-[#2563EB]" />
-                <span>Ghi nhớ phiên làm việc</span>
-              </label>
-              <span class="text-[#2563EB] font-medium">Đã xuất bản</span>
-            </div>
-
-            <button type="submit"
-              class="w-full py-3 rounded-xl bg-[#2563EB] hover:bg-[#1d4ed8] text-white font-semibold text-sm shadow-md shadow-[#2563EB]/25 transition cursor-pointer mt-2">
-              Đăng nhập hệ thống
+        <div>
+          <label class="block text-xs font-semibold text-[#172554] mb-1.5">Mật khẩu</label>
+          <div class="relative">
+            <input id="login-password" type="password" value="vkskv5@2026" required
+              class="w-full pl-4 pr-11 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#DBEAFE] text-sm text-[#172554] focus:outline-none focus:border-[#2563EB] transition"
+              placeholder="Nhập mật khẩu" />
+            <button type="button" onclick="togglePasswordVisibility()" aria-label="Hiển thị hoặc ẩn mật khẩu"
+              class="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-lg text-[#172554]/60 hover:text-[#2563EB] hover:bg-[#DBEAFE]/50 transition cursor-pointer">
+              <!-- Biểu tượng mở mắt -->
+              <svg id="eye-icon-show" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              <!-- Biểu tượng ẩn mắt -->
+              <svg id="eye-icon-hide" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88"/>
+              </svg>
             </button>
-          </form>
-
-          <div class="mt-6 pt-4 border-t border-[#DBEAFE] flex items-center justify-between text-[11px] text-[#172554]/55">
-            <span>Release v1.0 · Apple Liquid Glass</span>
-            <span class="flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-[#16A34A]"></span> Lưu trữ cục bộ
-            </span>
           </div>
         </div>
-      </div>
 
-      <!-- ==================== KHUNG ỨNG DỤNG CHÍNH ==================== -->
-      <div id="app-shell" class="hidden min-h-screen flex">
-        <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-[#172554]/25 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+        <div class="flex items-center justify-between text-xs text-[#172554]/75 pt-0.5">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" checked class="rounded border-[#60A5FA] text-[#2563EB]" />
+            <span>Ghi nhớ phiên làm việc</span>
+          </label>
+          <span class="text-[#2563EB] font-medium">Dữ liệu sạch</span>
+        </div>
 
-        <aside id="sidebar" class="glass-sidebar fixed lg:static inset-y-0 left-0 z-40 w-72 shrink-0 flex flex-col justify-between transition-transform duration-200 -translate-x-full lg:translate-x-0">
-          <div class="p-4 overflow-y-auto space-y-1">
-            <div class="flex items-center gap-3 px-2 py-2.5 mb-3 border-b border-[#DBEAFE]">
-              <div class="w-10 h-10 rounded-xl bg-[#2563EB] flex items-center justify-center shadow-sm shrink-0 overflow-hidden border border-[#60A5FA]/40">
-                <img id="sidebar-brand-icon" alt="KV5" class="w-full h-full object-cover" />
-              </div>
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-[#172554] truncate">VKSND Khu vực 5</p>
-                <p class="text-[11px] text-[#172554]/60 truncate">Quản lý việc &amp; Báo cáo PDF</p>
-              </div>
-            </div>
-            <div id="sidebar-menu" class="space-y-1"></div>
-          </div>
+        <button type="submit"
+          class="w-full py-3 rounded-xl bg-[#2563EB] hover:bg-[#1d4ed8] text-white font-semibold text-sm shadow-md shadow-[#2563EB]/25 transition cursor-pointer mt-2">
+          Đăng nhập hệ thống
+        </button>
+      </form>
 
-          <div class="p-4 border-t border-[#DBEAFE] bg-white/50">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-9 h-9 rounded-full bg-[#DBEAFE] text-[#2563EB] font-bold text-xs flex items-center justify-center shrink-0">
-                  VD
-                </div>
-                <div class="min-w-0">
-                  <p class="text-xs font-semibold text-[#172554] truncate">Bùi Việt Dũng</p>
-                  <p class="text-[11px] text-[#172554]/60 truncate">Kiểm sát viên</p>
-                </div>
-              </div>
-              <button onclick="handleLogout()" title="Đăng xuất"
-                class="p-2 rounded-xl text-[#172554]/70 hover:text-[#2563EB] hover:bg-[#DBEAFE]/60 transition shrink-0 cursor-pointer">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75"/>
-                </svg>
-              </button>
-            </div>
-          </div>
-        </aside>
-
-        <main class="flex-1 flex flex-col min-w-0">
-          <header class="sticky top-0 z-20 bg-white/75 backdrop-blur-xl border-b border-[#DBEAFE] px-4 sm:px-8 py-3.5 flex items-center justify-between gap-4">
-            <div class="flex items-center gap-3 min-w-0">
-              <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-xl bg-[#DBEAFE]/60 text-[#172554] cursor-pointer">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
-                </svg>
-              </button>
-              <div class="min-w-0">
-                <h1 id="page-title" class="text-lg sm:text-xl font-bold text-[#172554] truncate">Báo cáo - Cảnh báo</h1>
-                <p id="page-subtitle" class="text-xs text-[#172554]/60 truncate">Trung tâm tổng hợp cảnh báo thời hạn &amp; xuất báo cáo theo mẫu</p>
-              </div>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <span id="today-badge" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#DBEAFE] text-[#2563EB] text-xs font-semibold">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#2563EB]"></span>
-                Hôm nay: --/--/----
-              </span>
-            </div>
-          </header>
-
-          <div id="content-area" class="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto space-y-6"></div>
-        </main>
+      <div class="mt-6 pt-4 border-t border-[#DBEAFE] flex items-center justify-between text-[11px] text-[#172554]/55">
+        <span>Release v1.0 · Apple Liquid Glass</span>
+        <span class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-[#16A34A]"></span> Lưu trữ cục bộ
+        </span>
       </div>
     </div>
+  </div>
 
-    <div id="iphone-chrome-bottom" class="hidden bg-[#F8FAFC] shrink-0">
-      <div class="iphone-home-bar"></div>
-    </div>
+  <!-- ==================== KHUNG ỨNG DỤNG CHÍNH ==================== -->
+  <div id="app-shell" class="hidden min-h-screen flex">
+    <!-- Lớp phủ tối trên di động khi mở menu -->
+    <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-[#172554]/25 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+
+    <!-- Thanh menu bên trái (phẳng, không đánh số thứ tự trước tên lĩnh vực) -->
+    <aside id="sidebar" class="glass-sidebar fixed lg:static inset-y-0 left-0 z-40 w-72 shrink-0 flex flex-col justify-between transition-transform duration-200 -translate-x-full lg:translate-x-0">
+      <div class="p-4 overflow-y-auto space-y-1">
+        <div class="flex items-center gap-3 px-2 py-2.5 mb-3 border-b border-[#DBEAFE]">
+          <div class="w-10 h-10 rounded-xl bg-[#2563EB] flex items-center justify-center shadow-sm shrink-0 overflow-hidden border border-[#60A5FA]/40">
+            <img id="sidebar-brand-icon" alt="KV5" class="w-full h-full object-cover" />
+          </div>
+          <div class="min-w-0">
+            <p class="text-sm font-bold text-[#172554] truncate">VKSND Khu vực 5</p>
+            <p class="text-[11px] text-[#172554]/60 truncate">Quản lý việc &amp; Báo cáo PDF</p>
+          </div>
+        </div>
+        <div id="sidebar-menu" class="space-y-1"></div>
+      </div>
+
+      <div class="p-4 border-t border-[#DBEAFE] bg-white/50">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-full bg-[#DBEAFE] text-[#2563EB] font-bold text-xs flex items-center justify-center shrink-0">
+              VD
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-semibold text-[#172554] truncate">Bùi Việt Dũng</p>
+              <p class="text-[11px] text-[#172554]/60 truncate">Kiểm sát viên</p>
+            </div>
+          </div>
+          <button onclick="handleLogout()" title="Đăng xuất"
+            class="p-2 rounded-xl text-[#172554]/70 hover:text-[#2563EB] hover:bg-[#DBEAFE]/60 transition shrink-0 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Vùng nội dung chính -->
+    <main class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 bg-white/75 backdrop-blur-xl border-b border-[#DBEAFE] px-4 sm:px-8 py-3.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-xl bg-[#DBEAFE]/60 text-[#172554] cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+            </svg>
+          </button>
+          <div class="min-w-0">
+            <h1 id="page-title" class="text-lg sm:text-xl font-bold text-[#172554] truncate">Báo cáo - Cảnh báo</h1>
+            <p id="page-subtitle" class="text-xs text-[#172554]/60 truncate">Trung tâm tổng hợp cảnh báo thời hạn &amp; xuất báo cáo theo mẫu</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="today-badge" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#DBEAFE] text-[#2563EB] text-xs font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#2563EB]"></span>
+            Hôm nay: --/--/----
+          </span>
+        </div>
+      </header>
+
+      <div id="content-area" class="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto space-y-6"></div>
+    </main>
   </div>
 
   <!-- ==================== MODAL XUẤT BÁO CÁO THEO MẪU ==================== -->
@@ -410,62 +368,53 @@
       </div>
 
       <div class="flex-1 overflow-y-auto grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#DBEAFE]">
+        <!-- Cột trái: Hiển thị file PDF thật -->
         <div class="p-5 bg-[#F8FAFC] flex flex-col">
           <div class="flex items-center justify-between text-xs text-[#172554]/70 mb-3 gap-2">
             <span class="font-semibold flex items-center gap-1.5 truncate">
               <span class="px-2 py-0.5 rounded bg-[#DBEAFE] text-[#2563EB] font-bold shrink-0">PDF</span>
-              <span id="pdf-preview-filename" class="truncate">QD_PhanCong_124_2026.pdf</span>
+              <span id="pdf-preview-filename" class="truncate">Chua_chon_file.pdf</span>
             </span>
             <button type="button" onclick="triggerPdfPicker()" class="text-[11px] font-semibold text-[#2563EB] hover:underline shrink-0 cursor-pointer">
-              Đổi file PDF khác
+              Chọn / Đổi file PDF
             </button>
           </div>
 
           <div id="pdf-viewer-box" class="flex-1 min-h-[300px] bg-white rounded-2xl border border-[#DBEAFE] shadow-sm overflow-hidden flex flex-col">
             <iframe id="pdf-real-frame" class="w-full h-full min-h-[340px] hidden" title="Xem file PDF"></iframe>
-            <div id="pdf-sample-doc" class="p-6 sm:p-7 text-[12px] leading-relaxed text-[#172554] space-y-4">
-              <div class="flex justify-between text-center border-b border-[#DBEAFE] pb-3">
-                <div>
-                  <p class="font-bold text-[11px]">VKSND TP HẢI PHÒNG</p>
-                  <p class="font-bold text-[11px] underline">VKSND KHU VỰC 5</p>
-                  <p class="text-[11px] mt-1">Số: <span class="bg-[#DBEAFE] px-1 rounded font-semibold">124/QĐ-VKS</span></p>
-                </div>
-                <div>
-                  <p class="font-bold text-[11px]">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</p>
-                  <p class="font-semibold text-[11px] underline">Độc lập - Tự do - Hạnh phúc</p>
-                  <p class="italic text-[11px] mt-1">Hải Phòng, ngày <span class="bg-[#DBEAFE] px-1 rounded font-semibold">17/12/2026</span></p>
-                </div>
+            <div id="pdf-empty-preview" class="flex-1 flex flex-col items-center justify-center p-6 text-center text-[#172554]/60 space-y-3">
+              <div class="w-12 h-12 rounded-2xl bg-[#DBEAFE]/70 text-[#2563EB] flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
+                </svg>
               </div>
-              <div class="text-center py-2">
-                <p class="font-bold text-sm uppercase">QUYẾT ĐỊNH PHÂN CÔNG KIỂM SÁT VIÊN</p>
-                <p class="italic text-[11px] text-[#172554]/75">Thực hành quyền công tố và kiểm sát giải quyết vụ việc</p>
-              </div>
-              <p>Căn cứ quy định pháp luật hiện hành; Xét hồ sơ tiếp nhận, phân công Kiểm sát viên kiểm sát việc giải quyết nội dung: <span class="bg-[#DBEAFE] px-1 rounded font-medium">Kiểm sát xác minh và giải quyết hồ sơ nghiệp vụ</span>.</p>
-              <p>Thời hạn giải quyết và báo cáo kết quả đề xuất trước ngày: <span id="pdf-doc-due-highlight" class="bg-[#DBEAFE] px-1 rounded font-semibold text-[#2563EB]">24/12/2026</span>.</p>
-              <div class="pt-6 text-right">
-                <p class="font-bold text-[11px]">KT. VIỆN TRƯỞNG</p>
-                <p class="italic text-[11px] text-[#172554]/60">(Văn bản điện tử)</p>
-              </div>
+              <p class="text-xs font-semibold text-[#172554]">Chưa đính kèm file PDF trực tiếp</p>
+              <p class="text-[11px] max-w-xs">Anh có thể bấm "Chọn / Đổi file PDF" để xem tài liệu gốc bên cạnh hoặc nhập thông tin trực tiếp ở cột bên phải.</p>
             </div>
           </div>
         </div>
 
+        <!-- Cột phải: Form thông tin & thời hạn -->
         <div class="p-6 space-y-4 bg-white">
           <div class="flex items-center gap-2 text-xs font-medium text-[#2563EB] bg-[#DBEAFE]/50 px-3 py-2 rounded-xl">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            Đã bóc tách gợi ý từ tên file &amp; nội dung — anh có thể chỉnh sửa trực tiếp
+            Nhập / kiểm tra thông tin hồ sơ &amp; thời hạn trước khi lưu
           </div>
 
           <div>
             <label class="block text-xs font-semibold text-[#172554] mb-1">Số / Ký hiệu văn bản</label>
             <input id="ocr-code" type="text"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#DBEAFE] text-sm text-[#172554] focus:outline-none focus:border-[#2563EB]" />
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#DBEAFE] text-sm text-[#172554] focus:outline-none focus:border-[#2563EB]"
+              placeholder="Ví dụ: 01/QĐ-VKS" />
           </div>
+
           <div>
             <label class="block text-xs font-semibold text-[#172554] mb-1">Nội dung / Tên công việc</label>
             <textarea id="ocr-title" rows="3"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#DBEAFE] text-sm text-[#172554] focus:outline-none focus:border-[#2563EB]"></textarea>
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#DBEAFE] text-sm text-[#172554] focus:outline-none focus:border-[#2563EB]"
+              placeholder="Nhập nội dung vụ việc hoặc công việc cần theo dõi"></textarea>
           </div>
+
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold text-[#172554] mb-1">Ngày tiếp nhận</label>
@@ -478,6 +427,7 @@
                 class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#DBEAFE] text-sm text-[#172554] focus:outline-none focus:border-[#2563EB]" />
             </div>
           </div>
+
           <div>
             <label class="block text-xs font-semibold text-[#172554] mb-1">Trạng thái</label>
             <select id="ocr-status" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#DBEAFE] text-sm text-[#172554] focus:outline-none focus:border-[#2563EB]">
@@ -507,7 +457,7 @@
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2 mb-1">
             <span id="chk-domain-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#DBEAFE] text-[#2563EB]">Vụ án</span>
-            <span id="chk-code" class="text-xs font-bold text-[#172554]">42/CT-VKS</span>
+            <span id="chk-code" class="text-xs font-bold text-[#172554]">--</span>
           </div>
           <h3 id="chk-title" class="text-base sm:text-lg font-bold text-[#172554] leading-snug">Tên vụ việc / hồ sơ</h3>
         </div>
@@ -534,17 +484,16 @@
     </div>
   </div>
 
-  <!-- Toast Container -->
-  <div id="toast-container" class="fixed bottom-16 right-4 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+  <!-- Vùng thông báo Toast -->
+  <div id="toast-container" class="fixed bottom-5 right-4 z-[60] flex flex-col gap-2 pointer-events-none"></div>
 
   <script>
-    const STORAGE_KEY = 'VKSND_KV5_RECORDS_V1';
-    const BACKUP_META_KEY = 'VKSND_KV5_LAST_BACKUP_V1';
+    const STORAGE_KEY = 'VKSND_KV5_RECORDS_CLEAN_V1';
+    const BACKUP_META_KEY = 'VKSND_KV5_LAST_BACKUP_CLEAN_V1';
 
     /**
-     * Tạo SVG 3D khối nổi bóng mịn hình khiên trắng + đồng hồ nổi bật trên nền xanh cobalt (#2563EB)
-     * với ánh sáng chếch rõ nét và bóng đổ sâu (không chứa chữ), dùng đồng bộ cho favicon,
-     * apple-touch-icon, màn hình đăng nhập và đầu thanh menu bên trái.
+     * Dựng biểu tượng SVG 3D khối nổi bóng mịn hình khiên trắng + đồng hồ trên nền xanh cobalt (#2563EB)
+     * với ánh sáng chếch và bóng đổ sâu để gán cho favicon, apple-touch-icon và giao diện ứng dụng.
      */
     function buildEmbossedShieldClockSvg() {
       return `
@@ -657,6 +606,7 @@
       } catch (err) {}
     }
 
+    /* Danh sách menu phẳng không đánh số thứ tự trước tên lĩnh vực */
     const MENU_ITEMS = [
       { id: 'dashboard', label: 'Báo cáo - Cảnh báo', subtitle: 'Trung tâm tổng hợp cảnh báo thời hạn & xuất báo cáo theo mẫu', icon: 'chart' },
       { divider: 'LĨNH VỰC NGHIỆP VỤ' },
@@ -670,9 +620,10 @@
       { id: 'cntt', label: 'Công nghệ thông tin', subtitle: 'Số hóa hồ sơ, báo cáo chuyển đổi số & quản trị hệ thống', icon: 'cpu' },
       { id: 'khac', label: 'Các công việc khác', subtitle: 'Công tác tổng hợp, thi đua khen thưởng và nhiệm vụ khác', icon: 'layers' },
       { divider: 'HỆ THỐNG' },
-      { id: 'backup', label: 'Sao lưu - Nhập dữ liệu', subtitle: 'Sao lưu an toàn, xuất CSV/Excel & khôi phục dữ liệu hệ thống', icon: 'db' }
+      { id: 'backup', label: 'Sao lưu - Nhập dữ liệu', subtitle: 'Sao lưu an toàn, xuất CSV & khôi phục dữ liệu hệ thống', icon: 'db' }
     ];
 
+    /* Danh sách checklist chuẩn theo từng lĩnh vực và từng giai đoạn tố tụng */
     const CHECKLIST_TEMPLATES = {
       tinbao: [
         '01. QD_lap_HSKS_VKSKV5',
@@ -758,6 +709,7 @@
       ]
     };
 
+    /* Phân màu riêng cho 3 giai đoạn nối tiếp của Vụ án: Điều tra (#2563EB), Truy tố (#7C3AED), Xét xử (#0D9488) */
     const STAGE_META = {
       dieutra: {
         label: '1. Điều tra',
@@ -782,58 +734,33 @@
       }
     };
 
-    const DEFAULT_RECORDS = [
-      { id: 1, domain: 'tinbao', domainLabel: 'Tin báo', code: '88/TB-CSĐT', title: 'Kiểm sát xác minh tin báo trộm cắp tài sản tại P. Lê Chân', received: '2026-10-20', due: '2026-12-15', status: 'overdue', pdf: 'TB_88_CSDT.pdf' },
-      { id: 2, domain: 'tinbao', domainLabel: 'Tin báo', code: '94/TB-VKS', title: 'Đề xuất gia hạn kiểm tra xác minh tố giác lừa đảo qua mạng', received: '2026-11-05', due: '2026-12-23', status: 'soon', pdf: 'DeXuat_94.pdf' },
-      { id: 3, domain: 'tinbao', domainLabel: 'Tin báo', code: '101/TB-VKS', title: 'Kiểm sát phân loại nguồn tin tội phạm xâm phạm sở hữu', received: '2026-12-10', due: '2027-01-12', status: 'safe', pdf: 'TB_101_VKS.pdf' },
-      { id: 4, domain: 'vuan', domainLabel: 'Vụ án', code: '42/CT-VKS', title: 'Vụ án Cố ý gây thương tích (Nguyễn Văn A)', received: '2026-11-01', due: '2026-12-21', status: 'soon', pdf: 'HS_VuAn_42.pdf' },
-      { id: 5, domain: 'vuan', domainLabel: 'Vụ án', code: '39/QĐ-TA', title: 'Vụ án Tàng trữ trái phép chất ma túy (Trần Văn C)', received: '2026-10-10', due: '2027-01-08', status: 'safe', pdf: 'QD_39_TA.pdf' },
-      { id: 6, domain: 'vuan', domainLabel: 'Vụ án', code: '28/KL-ĐT', title: 'Vụ án Vi phạm quy định tham gia giao thông đường bộ', received: '2026-10-15', due: '2026-12-05', status: 'done', pdf: 'KL_28_DT.pdf' },
-      { id: 7, domain: 'dansu', domainLabel: 'Dân sự', code: '115/TB-TLVA', title: 'Phát biểu ý kiến tại phiên tòa tranh chấp quyền sử dụng đất', received: '2026-11-12', due: '2026-12-24', status: 'soon', pdf: 'DS_115_TLVA.pdf' },
-      { id: 8, domain: 'dansu', domainLabel: 'Dân sự', code: '102/KN-VKS', title: 'Kiểm sát bản án ly hôn & chia tài sản chung (Trần Thị B)', received: '2026-11-01', due: '2026-12-10', status: 'done', pdf: 'BA_102_HNGD.pdf' },
-      { id: 9, domain: 'dansu', domainLabel: 'Dân sự', code: '119/TB-DS', title: 'Kiểm sát thông báo thụ lý vụ án tranh chấp hợp đồng vay tài sản', received: '2026-12-12', due: '2027-01-15', status: 'safe', pdf: 'DS_119_VAY.pdf' },
-      { id: 10, domain: 'hanhchinh', domainLabel: 'Xử lý hành chính', code: '19/TB-XLHC', title: 'Xem xét hồ sơ đề nghị đưa vào cơ sở cai nghiện bắt buộc', received: '2026-12-05', due: '2026-12-14', status: 'overdue', pdf: 'XLHC_19.pdf' },
-      { id: 11, domain: 'thads', domainLabel: 'Thi hành án dân sự', code: '56/YC-THADS', title: 'Kiểm sát xác minh điều kiện thi hành án của Công ty X', received: '2026-12-05', due: '2027-01-05', status: 'safe', pdf: 'THADS_56.pdf' },
-      { id: 12, domain: 'thahs', domainLabel: 'Thi hành án hình sự', code: '27/KH-THAHS', title: 'Trực tiếp kiểm sát công tác thi hành án treo tại UBND phường', received: '2026-11-20', due: '2026-12-22', status: 'soon', pdf: 'KH_27_THAHS.pdf' },
-      { id: 13, domain: 'cntt', domainLabel: 'Công nghệ thông tin', code: '14/BC-CNTT', title: 'Báo cáo tiến độ số hóa hồ sơ và sơ đồ tư duy quý IV/2026', received: '2026-12-02', due: '2027-01-04', status: 'safe', pdf: 'BC_CNTT_14.pdf' },
-      { id: 14, domain: 'khac', domainLabel: 'Các công việc khác', code: '08/CV-VP', title: 'Tổng hợp danh sách đăng ký thi đua khen thưởng năm 2026', received: '2026-12-01', due: '2026-12-12', status: 'done', pdf: 'CV_08_VP.pdf' }
-    ];
-
+    /* Khởi tạo dữ liệu sạch hoàn toàn (mảng rỗng []) */
     function initRecordChecklists(list) {
+      if (!Array.isArray(list)) return [];
       list.forEach(r => {
         if (r.domain === 'vuan') {
-          if (!r.stage) {
-            r.stage = r.id === 4 ? 'truyto' : (r.id === 5 ? 'xetxu' : 'dieutra');
-          }
+          if (!r.stage) r.stage = 'dieutra';
           if (!r.stageDates) {
+            const baseStart = r.received || getTodayIso();
+            const d1 = addDaysIso(baseStart, 30);
+            const d2 = addDaysIso(d1, 20);
+            const d3 = r.due || addDaysIso(d2, 20);
             r.stageDates = {
-              dieutra: { start: r.received, due: '2026-11-28' },
-              truyto: { start: '2026-11-28', due: '2026-12-21' },
-              xetxu: { start: '2026-12-21', due: r.due }
+              dieutra: { start: baseStart, due: d1 },
+              truyto: { start: d1, due: d2 },
+              xetxu: { start: d2, due: d3 }
             };
           }
           if (!r.stageChecks) {
             r.stageChecks = {
-              dieutra: CHECKLIST_TEMPLATES.vuan_dieutra.map((t, i) => ({
-                text: t,
-                done: r.stage !== 'dieutra' || r.status === 'done' || i < 4
-              })),
-              truyto: CHECKLIST_TEMPLATES.vuan_truyto.map((t, i) => ({
-                text: t,
-                done: r.stage === 'xetxu' || r.status === 'done' || (r.stage === 'truyto' && i < 3)
-              })),
-              xetxu: CHECKLIST_TEMPLATES.vuan_xetxu.map((t, i) => ({
-                text: t,
-                done: r.status === 'done' || (r.stage === 'xetxu' && i < 2)
-              }))
+              dieutra: CHECKLIST_TEMPLATES.vuan_dieutra.map(t => ({ text: t, done: false })),
+              truyto: CHECKLIST_TEMPLATES.vuan_truyto.map(t => ({ text: t, done: false })),
+              xetxu: CHECKLIST_TEMPLATES.vuan_xetxu.map(t => ({ text: t, done: false }))
             };
           }
         } else if (!r.checklist) {
           const tpl = CHECKLIST_TEMPLATES[r.domain] || CHECKLIST_TEMPLATES.khac;
-          r.checklist = tpl.map((t, i) => ({
-            text: t,
-            done: r.status === 'done' || i < Math.min(2, tpl.length - 1)
-          }));
+          r.checklist = tpl.map(t => ({ text: t, done: false }));
         }
       });
       return list;
@@ -849,7 +776,7 @@
           }
         }
       } catch (err) {}
-      return initRecordChecklists(JSON.parse(JSON.stringify(DEFAULT_RECORDS)));
+      return [];
     }
 
     function persistRecords() {
@@ -870,6 +797,8 @@
     let domainSearchQuery = '';
     let dashboardSelectedCategory = 'all';
     let dashboardSelectedDomain = 'all';
+    let dashboardDateFrom = '';
+    let dashboardDateTo = '';
     let dashboardSearch = '';
 
     function getTodayIso() {
@@ -897,6 +826,7 @@
     }
 
     function calcDaysLeft(dueIso) {
+      if (!dueIso) return 999;
       const today = new Date(getTodayIso() + 'T00:00:00');
       const due = new Date(dueIso + 'T00:00:00');
       return Math.round((due - today) / (1000 * 60 * 60 * 24));
@@ -904,12 +834,6 @@
 
     function classifyRecord(r) {
       if (r.status === 'done') return 'done';
-      if (r.status === 'overdue' || r.status === 'soon' || r.status === 'safe') {
-        const days = calcDaysLeft(r.due);
-        if (days < 0) return 'overdue';
-        if (days < 10) return 'soon';
-        return 'safe';
-      }
       const days = calcDaysLeft(r.due);
       if (days < 0) return 'overdue';
       if (days < 10) return 'soon';
@@ -941,11 +865,18 @@
       return map[cat] || 'Tất cả';
     }
 
+    /* Nhãn cảnh báo chữ trắng (#FFFFFF) rõ nét theo từng mức hạn */
     function statusBadge(record) {
       const kind = classifyRecord(record);
-      if (kind === 'done') return `<span class="inline-flex items-center px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[11px] sm:text-xs font-semibold text-white bg-[#2563EB] shadow-xs whitespace-nowrap">Đã giải quyết</span>`;
-      if (kind === 'overdue') return `<span class="inline-flex items-center px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[11px] sm:text-xs font-semibold text-white bg-[#DC2626] shadow-xs whitespace-nowrap">Quá hạn</span>`;
-      if (kind === 'soon') return `<span class="inline-flex items-center px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[11px] sm:text-xs font-semibold text-white bg-[#D97706] shadow-xs whitespace-nowrap">Sắp hết hạn</span>`;
+      if (kind === 'done') {
+        return `<span class="inline-flex items-center px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[11px] sm:text-xs font-semibold text-white bg-[#2563EB] shadow-xs whitespace-nowrap">Đã giải quyết</span>`;
+      }
+      if (kind === 'overdue') {
+        return `<span class="inline-flex items-center px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[11px] sm:text-xs font-semibold text-white bg-[#DC2626] shadow-xs whitespace-nowrap">Quá hạn</span>`;
+      }
+      if (kind === 'soon') {
+        return `<span class="inline-flex items-center px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[11px] sm:text-xs font-semibold text-white bg-[#D97706] shadow-xs whitespace-nowrap">Sắp hết hạn</span>`;
+      }
       return `<span class="inline-flex items-center px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[11px] sm:text-xs font-semibold text-white bg-[#16A34A] shadow-xs whitespace-nowrap">Còn thời hạn</span>`;
     }
 
@@ -1011,12 +942,8 @@
 
       const sb = document.getElementById('sidebar');
       const ov = document.getElementById('sidebar-overlay');
-      if (sb && !sb.classList.contains('-translate-x-full') && !document.body.classList.contains('iphone-mode')) {
+      if (sb && !sb.classList.contains('-translate-x-full')) {
         sb.classList.add('-translate-x-full');
-        ov.classList.add('hidden');
-      }
-      if (sb && sb.classList.contains('mobile-open')) {
-        sb.classList.remove('mobile-open');
         ov.classList.add('hidden');
       }
     }
@@ -1160,7 +1087,7 @@
           <div class="rounded-2xl bg-[#F8FAFC] border border-[#DBEAFE] p-4 space-y-3">
             <div class="flex items-center justify-between text-xs">
               <span class="font-bold text-[#172554]">Tiến trình 3 giai đoạn nối tiếp</span>
-              <span class="text-[#2563EB] font-semibold">Đang ở: ${STAGE_META[r.stage].label}</span>
+              <span class="font-semibold ${STAGE_META[r.stage].textActiveClass}">Đang ở: ${STAGE_META[r.stage].label}</span>
             </div>
             <div class="grid grid-cols-3 gap-2">
               ${stages.map((stKey, idx) => {
@@ -1179,7 +1106,7 @@
                     }">
                     <div class="flex items-center justify-between gap-1">
                       <span class="text-xs font-bold ${isViewing ? stMeta.textActiveClass : 'text-[#172554]'}">${stMeta.label}</span>
-                      ${isPassed ? `<span class="text-[10px] font-bold text-white bg-[#16A34A] px-1.5 py-0.5 rounded-full">✓</span>` : (isCurrent ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full ${stMeta.badgeClass}">Đang xử lý</span>` : '')}
+                      ${isPassed ? `<span class="text-[10px] font-bold text-white bg-[#16A34A] px-1.5 py-0.5 rounded-full">✓</span>` : (isCurrent ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full ${stMeta.badgeClass}">Đang</span>` : '')}
                     </div>
                     <p class="text-[10px] text-[#172554]/60 mt-1">Hạn: ${formatDateVN(r.stageDates[stKey].due)}</p>
                   </button>
@@ -1294,71 +1221,32 @@
     function toggleSidebar() {
       const sb = document.getElementById('sidebar');
       const ov = document.getElementById('sidebar-overlay');
-      if (document.body.classList.contains('iphone-mode')) {
-        sb.classList.toggle('mobile-open');
-        ov.classList.toggle('hidden');
-      } else {
-        sb.classList.toggle('-translate-x-full');
-        ov.classList.toggle('hidden');
-      }
-    }
-
-    function setDeviceMode(mode) {
-      const body = document.body;
-      const shell = document.getElementById('device-shell');
-      const viewport = document.getElementById('device-viewport');
-      const topBar = document.getElementById('iphone-chrome-top');
-      const bottomBar = document.getElementById('iphone-chrome-bottom');
-      const btnDesk = document.getElementById('btn-mode-desktop');
-      const btnPhone = document.getElementById('btn-mode-iphone');
-      const sb = document.getElementById('sidebar');
-      const ov = document.getElementById('sidebar-overlay');
-
-      if (mode === 'iphone') {
-        body.classList.add('iphone-mode');
-        shell.classList.add('iphone-frame');
-        viewport.classList.add('iphone-scroll');
-        topBar.classList.remove('hidden');
-        bottomBar.classList.remove('hidden');
-        btnPhone.classList.add('bg-[#2563EB]', 'text-white');
-        btnPhone.classList.remove('text-white/80');
-        btnDesk.classList.remove('bg-[#2563EB]', 'text-white');
-        btnDesk.classList.add('text-white/80');
-        if (sb) sb.classList.remove('mobile-open');
-        if (ov) ov.classList.add('hidden');
-      } else {
-        body.classList.remove('iphone-mode');
-        shell.classList.remove('iphone-frame');
-        viewport.classList.remove('iphone-scroll');
-        topBar.classList.add('hidden');
-        bottomBar.classList.add('hidden');
-        btnDesk.classList.add('bg-[#2563EB]', 'text-white');
-        btnDesk.classList.remove('text-white/80');
-        btnPhone.classList.remove('bg-[#2563EB]', 'text-white');
-        btnPhone.classList.add('text-white/80');
-        if (sb) sb.classList.remove('mobile-open');
-        if (ov) ov.classList.add('hidden');
-      }
+      sb.classList.toggle('-translate-x-full');
+      ov.classList.toggle('hidden');
     }
 
     function renderDashboard() {
-      const s = computeStats(RECORDS);
+      const dateScopedRecords = RECORDS.filter(r => {
+        if (dashboardDateFrom && r.received < dashboardDateFrom) return false;
+        if (dashboardDateTo && r.received > dashboardDateTo) return false;
+        return true;
+      });
 
-      const filteredList = RECORDS.filter(r => {
+      const domainScopedForCards = dateScopedRecords.filter(r => {
+        if (dashboardSelectedDomain === 'all') return true;
+        if (dashboardSelectedDomain === 'hs') return r.domain === 'tinbao' || r.domain === 'vuan';
+        return r.domain === dashboardSelectedDomain;
+      });
+
+      const s = computeStats(domainScopedForCards);
+
+      const filteredList = domainScopedForCards.filter(r => {
         const kind = classifyRecord(r);
         if (dashboardSelectedCategory === 'done' && kind !== 'done') return false;
         if (dashboardSelectedCategory === 'remaining' && kind === 'done') return false;
         if (dashboardSelectedCategory === 'overdue' && kind !== 'overdue') return false;
         if (dashboardSelectedCategory === 'soon' && kind !== 'soon') return false;
         if (dashboardSelectedCategory === 'safe' && kind !== 'safe') return false;
-
-        if (dashboardSelectedDomain !== 'all') {
-          if (dashboardSelectedDomain === 'hs') {
-            if (r.domain !== 'tinbao' && r.domain !== 'vuan') return false;
-          } else if (r.domain !== dashboardSelectedDomain) {
-            return false;
-          }
-        }
 
         if (dashboardSearch.trim()) {
           const q = dashboardSearch.trim().toLowerCase();
@@ -1370,22 +1258,32 @@
       }).sort((a, b) => new Date(a.due) - new Date(b.due));
 
       const domainRows = [
-        { id: 'hs', shortLabel: 'Hình sự', fullLabel: 'Hình sự (Tổng)', getItems: () => RECORDS.filter(r => r.domain === 'tinbao' || r.domain === 'vuan') },
-        { id: 'tinbao', shortLabel: 'Tin báo', fullLabel: 'Tin báo', getItems: () => RECORDS.filter(r => r.domain === 'tinbao') },
-        { id: 'vuan', shortLabel: 'Vụ án', fullLabel: 'Vụ án', getItems: () => RECORDS.filter(r => r.domain === 'vuan') },
-        { id: 'dansu', shortLabel: 'Dân sự', fullLabel: 'Dân sự', getItems: () => RECORDS.filter(r => r.domain === 'dansu') },
-        { id: 'hanhchinh', shortLabel: 'XLHC', fullLabel: 'Xử lý hành chính', getItems: () => RECORDS.filter(r => r.domain === 'hanhchinh') },
-        { id: 'thads', shortLabel: 'THADS', fullLabel: 'Thi hành án dân sự', getItems: () => RECORDS.filter(r => r.domain === 'thads') },
-        { id: 'thahs', shortLabel: 'THAHS', fullLabel: 'Thi hành án hình sự', getItems: () => RECORDS.filter(r => r.domain === 'thahs') },
-        { id: 'cntt', shortLabel: 'CNTT', fullLabel: 'Công nghệ thông tin', getItems: () => RECORDS.filter(r => r.domain === 'cntt') },
-        { id: 'khac', shortLabel: 'Khác', fullLabel: 'Các công việc khác', getItems: () => RECORDS.filter(r => r.domain === 'khac') }
+        { id: 'hs', shortLabel: 'Hình sự', fullLabel: 'Hình sự', getItems: () => dateScopedRecords.filter(r => r.domain === 'tinbao' || r.domain === 'vuan') },
+        { id: 'tinbao', shortLabel: 'Tin báo', fullLabel: 'Tin báo', getItems: () => dateScopedRecords.filter(r => r.domain === 'tinbao') },
+        { id: 'vuan', shortLabel: 'Vụ án', fullLabel: 'Vụ án', getItems: () => dateScopedRecords.filter(r => r.domain === 'vuan') },
+        { id: 'dansu', shortLabel: 'Dân sự', fullLabel: 'Dân sự', getItems: () => dateScopedRecords.filter(r => r.domain === 'dansu') },
+        { id: 'hanhchinh', shortLabel: 'XLHC', fullLabel: 'Xử lý hành chính', getItems: () => dateScopedRecords.filter(r => r.domain === 'hanhchinh') },
+        { id: 'thads', shortLabel: 'THADS', fullLabel: 'Thi hành án dân sự', getItems: () => dateScopedRecords.filter(r => r.domain === 'thads') },
+        { id: 'thahs', shortLabel: 'THAHS', fullLabel: 'Thi hành án hình sự', getItems: () => dateScopedRecords.filter(r => r.domain === 'thahs') },
+        { id: 'cntt', shortLabel: 'CNTT', fullLabel: 'Công nghệ thông tin', getItems: () => dateScopedRecords.filter(r => r.domain === 'cntt') },
+        { id: 'khac', shortLabel: 'Khác', fullLabel: 'Các công việc khác', getItems: () => dateScopedRecords.filter(r => r.domain === 'khac') }
       ].map(d => ({ ...d, stats: computeStats(d.getItems()) }));
 
       const maxTotal = Math.max(...domainRows.map(d => d.stats.total), 1);
 
       document.getElementById('content-area').innerHTML = `
+        <!-- Thanh bộ lọc ngày, lĩnh vực, trạng thái & nút xuất báo cáo -->
         <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2.5">
+            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#F8FAFC] border border-[#DBEAFE] text-xs text-[#172554]">
+              <span class="text-[#172554]/60 font-medium">Từ:</span>
+              <input type="date" value="${dashboardDateFrom}" onchange="dashboardDateFrom = this.value; renderDashboard();"
+                class="bg-transparent text-xs font-medium text-[#172554] focus:outline-none" />
+              <span class="text-[#172554]/45">-</span>
+              <input type="date" value="${dashboardDateTo}" onchange="dashboardDateTo = this.value; renderDashboard();"
+                class="bg-transparent text-xs font-medium text-[#172554] focus:outline-none" />
+            </div>
+
             <select onchange="selectAlertNumber(dashboardSelectedCategory, this.value)" class="px-3 py-2 rounded-xl bg-[#F8FAFC] border border-[#DBEAFE] text-xs font-medium text-[#172554] focus:outline-none focus:border-[#2563EB]">
               <option value="all" ${dashboardSelectedDomain === 'all' ? 'selected' : ''}>Tất cả lĩnh vực</option>
               <option value="hs" ${dashboardSelectedDomain === 'hs' ? 'selected' : ''}>Hình sự</option>
@@ -1398,6 +1296,7 @@
               <option value="cntt" ${dashboardSelectedDomain === 'cntt' ? 'selected' : ''}>Công nghệ thông tin</option>
               <option value="khac" ${dashboardSelectedDomain === 'khac' ? 'selected' : ''}>Các công việc khác</option>
             </select>
+
             <select onchange="selectAlertNumber(this.value, dashboardSelectedDomain)" class="px-3 py-2 rounded-xl bg-[#F8FAFC] border border-[#DBEAFE] text-xs font-medium text-[#172554] focus:outline-none focus:border-[#2563EB]">
               <option value="all" ${dashboardSelectedCategory === 'all' ? 'selected' : ''}>Mọi trạng thái</option>
               <option value="overdue" ${dashboardSelectedCategory === 'overdue' ? 'selected' : ''}>Quá hạn</option>
@@ -1406,6 +1305,7 @@
               <option value="done" ${dashboardSelectedCategory === 'done' ? 'selected' : ''}>Đã giải quyết</option>
             </select>
           </div>
+
           <button onclick="openReportModal()"
             class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1d4ed8] text-white text-sm font-semibold shadow-md shadow-[#2563EB]/25 transition shrink-0 cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
@@ -1427,6 +1327,7 @@
             </div>
           </div>
 
+          <!-- Hàng trên: Tổng thụ lý | Đã giải quyết | Còn -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <button onclick="selectAlertNumber('all', dashboardSelectedDomain)"
               class="alert-stat-btn ${dashboardSelectedCategory === 'all' ? 'selected-stat' : ''} text-left rounded-2xl p-4 bg-white/85 border border-[#DBEAFE] cursor-pointer">
@@ -1453,6 +1354,7 @@
             </button>
           </div>
 
+          <!-- Hàng dưới: 3 thẻ cảnh báo chữ trắng nổi bật -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
             <button onclick="selectAlertNumber('overdue', dashboardSelectedDomain)"
               class="alert-stat-btn ${dashboardSelectedCategory === 'overdue' ? 'selected-stat' : ''} text-left rounded-2xl p-4 bg-white border border-[#DC2626]/30 flex items-center justify-between gap-3 cursor-pointer">
@@ -1474,7 +1376,7 @@
           </div>
         </div>
 
-        <!-- BIỂU ĐỒ DẠNG CỘT CÁC LĨNH VỰC -->
+        <!-- BIỂU ĐỒ DẠNG CỘT CÁC LĨNH VỰC (HIỂN THỊ TRÊN DANH SÁCH CHI TIẾT) -->
         <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-5">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[#DBEAFE] pb-4">
             <h3 class="text-base sm:text-lg font-bold text-[#172554]">Biểu đồ cột thống kê theo các lĩnh vực</h3>
@@ -1495,7 +1397,7 @@
             <div class="min-w-[820px] grid grid-cols-9 gap-3 items-end pt-4 px-1">
               ${domainRows.map(d => {
                 const st = d.stats;
-                const totalHeightPct = Math.max((st.total / maxTotal) * 100, 14);
+                const totalHeightPct = Math.max((st.total / maxTotal) * 100, st.total > 0 ? 16 : 6);
                 const donePct = st.total > 0 ? (st.done / st.total) * 100 : 0;
                 const overduePct = st.total > 0 ? (st.overdue / st.total) * 100 : 0;
                 const soonPct = st.total > 0 ? (st.soon / st.total) * 100 : 0;
@@ -1577,7 +1479,7 @@
               <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#DBEAFE] text-[#2563EB]">${categoryLabel(dashboardSelectedCategory)}</span>
               ${dashboardSelectedDomain !== 'all' ? `
                 <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#172554] text-white">
-                  Lĩnh vực: ${MENU_ITEMS.find(m => m.id === dashboardSelectedDomain)?.label || dashboardSelectedDomain}
+                  ${MENU_ITEMS.find(m => m.id === dashboardSelectedDomain)?.label || dashboardSelectedDomain}
                 </span>
               ` : ''}
               <span class="text-xs font-semibold text-[#172554]/65">(${filteredList.length} hồ sơ)</span>
@@ -1586,8 +1488,8 @@
               <input id="dashboard-search-input" type="text" value="${dashboardSearch}" oninput="updateDashboardSearch(this.value)"
                 placeholder="Lọc nhanh số hiệu, nội dung..."
                 class="w-full sm:w-auto px-3.5 py-2 sm:py-1.5 rounded-xl bg-[#F8FAFC] border border-[#DBEAFE] text-xs text-[#172554] focus:outline-none focus:border-[#2563EB]" />
-              ${(dashboardSelectedCategory !== 'all' || dashboardSelectedDomain !== 'all' || dashboardSearch) ? `
-                <button onclick="selectAlertNumber('all', 'all'); dashboardSearch = ''; renderDashboard();"
+              ${(dashboardSelectedCategory !== 'all' || dashboardSelectedDomain !== 'all' || dashboardSearch || dashboardDateFrom || dashboardDateTo) ? `
+                <button onclick="dashboardSelectedCategory = 'all'; dashboardSelectedDomain = 'all'; dashboardSearch = ''; dashboardDateFrom = ''; dashboardDateTo = ''; renderDashboard();"
                   class="px-3 py-1.5 rounded-xl bg-white border border-[#DBEAFE] hover:bg-[#DBEAFE]/50 text-xs font-semibold text-[#2563EB] cursor-pointer">
                   Hiện tất cả
                 </button>
@@ -1600,28 +1502,27 @@
               <thead class="bg-[#F8FAFC] text-[10px] sm:text-[11px] uppercase text-[#172554]/60 border-b border-[#DBEAFE]">
                 <tr>
                   <th class="col-stt px-1 sm:px-3 py-3 font-semibold w-7 sm:w-10 text-center">STT</th>
-                  <th class="col-code px-1 sm:px-2.5 py-3 font-semibold w-14 sm:w-24">Số/KH</th>
+                  <th class="col-domain-code px-1 sm:px-2.5 py-3 font-semibold w-20 sm:w-36">Lĩnh vực / Số KH</th>
                   <th class="col-title px-2 sm:px-4 py-3 font-semibold min-w-[175px] sm:min-w-[270px]">Nội dung vụ việc</th>
-                  <th class="hidden sm:table-cell px-3 py-3 font-semibold">Lĩnh vực</th>
-                  <th class="hidden md:table-cell px-4 py-3 font-semibold">Ngày nhận</th>
-                  <th class="hidden sm:table-cell px-4 py-3 font-semibold">Hạn chót</th>
+                  <th class="hidden md:table-cell px-4 py-3.5 font-semibold">Ngày nhận</th>
+                  <th class="hidden sm:table-cell px-4 py-3.5 font-semibold">Hạn chót</th>
                   <th class="px-1.5 sm:px-4 py-3 font-semibold">Trạng thái</th>
-                  <th class="hidden sm:table-cell px-4 py-3 font-semibold text-right">Hồ sơ</th>
+                  <th class="hidden sm:table-cell px-4 py-3.5 font-semibold text-right">Hồ sơ</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-[#DBEAFE]/70 bg-white/50">
                 ${filteredList.length === 0 ? `
-                  <tr><td colspan="8" class="px-5 py-8 text-center text-sm text-[#172554]/55">Không có hồ sơ/vụ việc nào thuộc nhóm cảnh báo này.</td></tr>
+                  <tr><td colspan="7" class="px-5 py-8 text-center text-sm text-[#172554]/55">Chưa có hồ sơ/vụ việc nào trong danh sách. Hãy chọn một lĩnh vực ở menu bên trái để nạp file PDF hoặc thêm hồ sơ.</td></tr>
                 ` : filteredList.map((r, idx) => `
                   <tr class="hover:bg-[#DBEAFE]/30 transition align-top sm:align-middle">
                     <td class="col-stt px-1 sm:px-3 py-3 text-[#172554]/60 text-center">${idx + 1}</td>
-                    <td class="col-code px-1 sm:px-2.5 py-3 w-14 sm:w-24 font-semibold text-[#172554] text-[10.5px] sm:text-xs leading-tight break-words">
-                      ${r.code}
+                    <td class="col-domain-code px-1 sm:px-2.5 py-3 w-20 sm:w-36 leading-tight">
+                      <button onclick="navigate('${r.domain}')" class="block text-[10px] sm:text-xs font-bold text-[#2563EB] hover:underline truncate cursor-pointer">${r.domainLabel}</button>
+                      <span class="block text-[10px] sm:text-xs font-semibold text-[#172554] break-words mt-0.5">${r.code}</span>
                     </td>
                     <td class="col-title px-2 sm:px-4 py-3 font-medium text-[#172554] min-w-[175px] sm:min-w-[270px] leading-snug">
                       <button onclick="openChecklistModal(${r.id})" class="text-left hover:text-[#2563EB] transition font-medium cursor-pointer">${r.title}</button>
                       <div class="mt-1 flex flex-wrap items-center gap-1.5 text-[10px]">
-                        <button onclick="navigate('${r.domain}')" class="sm:hidden text-[10px] font-semibold text-[#2563EB] hover:underline cursor-pointer">${r.domainLabel}</button>
                         ${(() => {
                           const p = getChecklistProgress(r);
                           return `${p.stageLabel ? `<span class="px-1.5 py-0.5 rounded font-semibold ${p.stageBadgeClass}">${p.stageLabel}</span>` : ''}
@@ -1629,11 +1530,6 @@
                         })()}
                         <span class="sm:hidden text-[#172554]/60">Hạn: <strong>${formatDateVN(r.due)}</strong></span>
                       </div>
-                    </td>
-                    <td class="hidden sm:table-cell px-3 py-3 whitespace-nowrap">
-                      <button onclick="navigate('${r.domain}')" class="text-xs font-semibold text-[#2563EB] hover:underline cursor-pointer">
-                        ${r.domainLabel}
-                      </button>
                     </td>
                     <td class="hidden md:table-cell px-4 py-3.5 whitespace-nowrap text-xs text-[#172554]/75">${formatDateVN(r.received)}</td>
                     <td class="hidden sm:table-cell px-4 py-3.5 whitespace-nowrap text-xs font-semibold text-[#172554]">${formatDateVN(r.due)}</td>
@@ -1665,6 +1561,7 @@
       });
 
       document.getElementById('content-area').innerHTML = `
+        <!-- Khung kéo thả / chọn file PDF -->
         <div id="pdf-dropzone"
           onclick="triggerPdfPicker()"
           ondragover="handleDropzoneDragOver(event)"
@@ -1680,6 +1577,7 @@
           <p class="text-xs text-[#172554]/60 mt-1">Xem trước file PDF trực tiếp, chỉnh sửa số hiệu, nội dung, thời hạn và lưu vào danh sách</p>
         </div>
 
+        <!-- Thanh lọc & thêm mới -->
         <div class="glass-card rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div class="relative flex-1 max-w-md">
             <svg class="w-4 h-4 text-[#172554]/45 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
@@ -1696,13 +1594,14 @@
           </div>
         </div>
 
+        <!-- Bảng hồ sơ lĩnh vực -->
         <div class="glass-card rounded-2xl overflow-hidden">
           <div class="overflow-x-auto">
             <table class="compact-mobile-table w-full text-xs sm:text-sm text-left">
               <thead class="bg-[#F8FAFC] text-[10px] sm:text-[11px] uppercase text-[#172554]/60 border-b border-[#DBEAFE]">
                 <tr>
                   <th class="col-stt px-1 sm:px-3 py-3 font-semibold w-7 sm:w-10 text-center">STT</th>
-                  <th class="col-code px-1 sm:px-2.5 py-3 font-semibold w-14 sm:w-24">Số/KH</th>
+                  <th class="col-domain-code px-1 sm:px-2.5 py-3 font-semibold w-20 sm:w-32">Số / Ký hiệu</th>
                   <th class="col-title px-2 sm:px-4 py-3 font-semibold min-w-[175px] sm:min-w-[270px]">Nội dung vụ việc</th>
                   <th class="hidden md:table-cell px-4 py-3.5 font-semibold">Ngày nhận</th>
                   <th class="hidden sm:table-cell px-4 py-3.5 font-semibold">Thời hạn</th>
@@ -1713,11 +1612,11 @@
               </thead>
               <tbody class="divide-y divide-[#DBEAFE]/70">
                 ${list.length === 0 ? `
-                  <tr><td colspan="8" class="px-5 py-10 text-center text-sm text-[#172554]/55">Chưa có hồ sơ phù hợp bộ lọc.</td></tr>
+                  <tr><td colspan="8" class="px-5 py-10 text-center text-sm text-[#172554]/55">Chưa có hồ sơ nào trong mục này. Kéo thả file PDF vào khung phía trên hoặc bấm "+ Thêm thủ công".</td></tr>
                 ` : list.map((r, i) => `
                   <tr class="hover:bg-[#DBEAFE]/25 transition align-top sm:align-middle">
                     <td class="col-stt px-1 sm:px-3 py-3 text-[#172554]/60 text-center">${i + 1}</td>
-                    <td class="col-code px-1 sm:px-2.5 py-3 w-14 sm:w-24 font-semibold text-[#2563EB] text-[10.5px] sm:text-xs leading-tight break-words">${r.code}</td>
+                    <td class="col-domain-code px-1 sm:px-2.5 py-3 w-20 sm:w-32 font-semibold text-[#2563EB] text-[10.5px] sm:text-xs leading-tight break-words">${r.code}</td>
                     <td class="col-title px-2 sm:px-4 py-3 font-medium text-[#172554] min-w-[175px] sm:min-w-[270px] leading-snug">
                       <button onclick="openChecklistModal(${r.id})" class="text-left hover:text-[#2563EB] transition font-medium cursor-pointer">${r.title}</button>
                       <div class="mt-1 flex flex-wrap items-center gap-1.5 text-[10px]">
@@ -1828,7 +1727,7 @@
       pdfObjectUrls.clear();
       persistRecords();
       renderBackup();
-      showToast('Đã xóa toàn bộ dữ liệu hồ sơ trên trình duyệt.');
+      showToast('Đã xóa toàn bộ dữ liệu hồ sơ, đưa hệ thống về trạng thái sạch.');
     }
 
     function getLastBackupLabel() {
@@ -1962,7 +1861,7 @@
               </button>
               <button onclick="clearAllRecordsData()"
                 class="w-full py-2.5 rounded-xl bg-white hover:bg-[#FEE2E2] text-[#DC2626] text-xs font-semibold border border-[#DC2626]/30 transition cursor-pointer">
-                Xóa toàn bộ dữ liệu hiện tại
+                Xóa toàn bộ dữ liệu (Về trạng thái sạch)
               </button>
             </div>
           </div>
@@ -2095,9 +1994,9 @@
       }
 
       const today = getTodayIso();
-      const defaultDue = addDaysIso(today, 7);
+      const defaultDue = addDaysIso(today, 14);
 
-      let finalName = fileName || (isManual ? 'HoSo_ThuCong.pdf' : 'QD_PhanCong_124_2026.pdf');
+      let finalName = fileName || (isManual ? 'HoSo_ThuCong.pdf' : 'Chua_chon_file.pdf');
       let finalUrl = objectUrl || null;
 
       if (file) {
@@ -2109,21 +2008,19 @@
       document.getElementById('pdf-preview-filename').textContent = finalName;
 
       const iframe = document.getElementById('pdf-real-frame');
-      const sampleDoc = document.getElementById('pdf-sample-doc');
+      const emptyPreview = document.getElementById('pdf-empty-preview');
       if (finalUrl) {
         iframe.src = finalUrl;
         iframe.classList.remove('hidden');
-        sampleDoc.classList.add('hidden');
+        emptyPreview.classList.add('hidden');
       } else {
         iframe.src = '';
         iframe.classList.add('hidden');
-        sampleDoc.classList.remove('hidden');
-        const hl = document.getElementById('pdf-doc-due-highlight');
-        if (hl) hl.textContent = formatDateVN(preset?.due || defaultDue);
+        emptyPreview.classList.remove('hidden');
       }
 
-      document.getElementById('ocr-code').value = preset?.code || (file ? extractCodeFromFilename(finalName) : '124/QĐ-VKS');
-      document.getElementById('ocr-title').value = preset?.title || (file ? finalName.replace(/\.pdf$/i, '').replace(/[_-]+/g, ' ') : 'Kiểm sát xác minh và giải quyết hồ sơ theo văn bản');
+      document.getElementById('ocr-code').value = preset?.code || (file ? extractCodeFromFilename(finalName) : '');
+      document.getElementById('ocr-title').value = preset?.title || (file ? finalName.replace(/\.pdf$/i, '').replace(/[_-]+/g, ' ') : '');
       document.getElementById('ocr-received').value = preset?.received || today;
       document.getElementById('ocr-due').value = preset?.due || defaultDue;
       document.getElementById('ocr-status').value = preset?.status || 'auto';
@@ -2149,6 +2046,13 @@
       const meta = MENU_ITEMS.find(m => m.id === targetDomain);
       const newId = Date.now();
       const fileName = document.getElementById('pdf-preview-filename').textContent;
+      const codeVal = document.getElementById('ocr-code').value.trim();
+      const titleVal = document.getElementById('ocr-title').value.trim();
+
+      if (!codeVal && !titleVal) {
+        showToast('Vui lòng nhập số ký hiệu hoặc nội dung hồ sơ.');
+        return;
+      }
 
       if (pendingPdfObjectUrl) {
         pdfObjectUrls.set(newId, pendingPdfObjectUrl);
@@ -2159,10 +2063,10 @@
         id: newId,
         domain: targetDomain,
         domainLabel: meta ? meta.label : 'Tin báo',
-        code: document.getElementById('ocr-code').value.trim() || 'Mới',
-        title: document.getElementById('ocr-title').value.trim() || 'Công việc mới',
+        code: codeVal || 'Mới',
+        title: titleVal || 'Công việc mới',
         received: document.getElementById('ocr-received').value || getTodayIso(),
-        due: document.getElementById('ocr-due').value || addDaysIso(getTodayIso(), 7),
+        due: document.getElementById('ocr-due').value || addDaysIso(getTodayIso(), 14),
         status: document.getElementById('ocr-status').value || 'auto',
         pdf: fileName
       });
