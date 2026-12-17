@@ -1376,34 +1376,6 @@
           </div>
         </div>
 
-        <!-- GOOGLE LỊCH CÁ NHÂN (GIỮA TRUNG TÂM CẢNH BÁO VÀ BIỂU ĐỒ CỘT) -->
-        <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#DBEAFE] pb-3.5">
-            <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#2563EB]"></span>
-              <h3 class="text-base sm:text-lg font-bold text-[#172554]">Google Lịch cá nhân</h3>
-            </div>
-            <span class="text-xs font-medium text-[#172554]/65">kent.dungbui256@gmail.com · Asia/Ho_Chi_Minh</span>
-          </div>
-          <div class="w-full overflow-x-auto rounded-2xl border border-[#DBEAFE] bg-white">
-            <iframe src="https://calendar.google.com/calendar/embed?src=kent.dungbui256%40gmail.com&ctz=Asia%2FHo_Chi_Minh" style="border: 0" width="800" height="600" frameborder="0" scrolling="no" class="w-full min-h-[480px] sm:h-[600px] block"></iframe>
-          </div>
-        </div>
-
-        <!-- GOOGLE LỊCH CÁ NHÂN (GIỮA TRUNG TÂM CẢNH BÁO VÀ BIỂU ĐỒ CỘT) -->
-        <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#DBEAFE] pb-3.5">
-            <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#2563EB]"></span>
-              <h3 class="text-base sm:text-lg font-bold text-[#172554]">Google Lịch cá nhân</h3>
-            </div>
-            <span class="text-xs font-medium text-[#172554]/65">kent.dungbui256@gmail.com · Asia/Ho_Chi_Minh</span>
-          </div>
-          <div class="w-full overflow-x-auto rounded-2xl border border-[#DBEAFE] bg-white">
-            <iframe src="https://calendar.google.com/calendar/embed?src=kent.dungbui256%40gmail.com&ctz=Asia%2FHo_Chi_Minh" style="border: 0" width="800" height="600" frameborder="0" scrolling="no" class="w-full min-h-[480px] sm:h-[600px] block"></iframe>
-          </div>
-        </div>
-
         <!-- BIỂU ĐỒ DẠNG CỘT CÁC LĨNH VỰC (HIỂN THỊ TRÊN DANH SÁCH CHI TIẾT) -->
         <div class="glass-card rounded-3xl p-4 sm:p-6 space-y-5">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[#DBEAFE] pb-4">
@@ -1801,8 +1773,7 @@
         r.pdf || ''
       ]);
       const escapeCell = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-      return '﻿' + [headers, ...rows].map(row => row.map(escapeCell).join(',')).join('
-');
+      return '\uFEFF' + [headers, ...rows].map(row => row.map(escapeCell).join(',')).join('\n');
     }
 
     function exportAllCsv() {
@@ -2070,41 +2041,6 @@
       }
     }
 
-    function buildGoogleCalendarDeadlineUrl(record) {
-      const dueIso = record.due || getTodayIso();
-      const startCompact = dueIso.replace(/-/g, '');
-      const nextDayIso = addDaysIso(dueIso, 1);
-      const endCompact = nextDayIso.replace(/-/g, '');
-
-      const title = `[Hạn xử lý] ${record.code ? record.code + ' - ' : ''}${record.title}`;
-      const details = [
-        `Vụ việc / Công việc: ${record.title}`,
-        `Số / Ký hiệu: ${record.code || ''}`,
-        `Lĩnh vực: ${record.domainLabel || ''}`,
-        `Ngày nhận: ${formatDateVN(record.received)}`,
-        `Hạn chót: ${formatDateVN(dueIso)}`,
-        `Đơn vị: VKSND Khu vực 5 - Hải Phòng`
-      ].filter(Boolean).join('\n');
-
-      const params = new URLSearchParams({
-        action: 'TEMPLATE',
-        src: 'kent.dungbui256@gmail.com',
-        text: title,
-        dates: `${startCompact}/${endCompact}`,
-        details: details,
-        location: 'VKSND Khu vực 5 - Hải Phòng',
-        ctz: 'Asia/Ho_Chi_Minh'
-      });
-      return `https://calendar.google.com/calendar/render?${params.toString()}`;
-    }
-
-    function syncDeadlineToGoogleCalendar(record) {
-      try {
-        const url = buildGoogleCalendarDeadlineUrl(record);
-        window.open(url, '_blank', 'noopener,noreferrer');
-      } catch (err) {}
-    }
-
     function saveOcrRecord() {
       const targetDomain = (activeTab === 'hs' || activeTab === 'dashboard' || activeTab === 'backup') ? 'tinbao' : activeTab;
       const meta = MENU_ITEMS.find(m => m.id === targetDomain);
@@ -2123,7 +2059,7 @@
         pendingPdfObjectUrl = null;
       }
 
-      const newRecord = {
+      RECORDS.unshift({
         id: newId,
         domain: targetDomain,
         domainLabel: meta ? meta.label : 'Tin báo',
@@ -2133,9 +2069,8 @@
         due: document.getElementById('ocr-due').value || addDaysIso(getTodayIso(), 14),
         status: document.getElementById('ocr-status').value || 'auto',
         pdf: fileName
-      };
+      });
 
-      RECORDS.unshift(newRecord);
       initRecordChecklists(RECORDS);
       persistRecords();
       closePdfModal();
@@ -2144,8 +2079,7 @@
       else if (activeTab === 'backup') renderBackup();
       else renderDomainView(activeTab);
 
-      syncDeadlineToGoogleCalendar(newRecord);
-      showToast('Đã xác nhận lưu hồ sơ & mở Google Lịch theo hạn chót!');
+      showToast('Đã xác nhận & lưu hồ sơ thành công!');
     }
 
     function showToast(msg) {
